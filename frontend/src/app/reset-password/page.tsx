@@ -20,12 +20,12 @@ function strength(pw: string) {
 }
 
 const STRENGTH = [
-  { label: "Too short", color: "#f43f5e" },
-  { label: "Weak", color: "#f43f5e" },
-  { label: "Fair", color: "#f5b544" },
-  { label: "Good", color: "#f5b544" },
-  { label: "Strong", color: "#62c073" },
-  { label: "Excellent", color: "#62c073" },
+  { label: "Too short", color: "#ff453a" },
+  { label: "Weak", color: "#ff453a" },
+  { label: "Fair", color: "#ffd60a" },
+  { label: "Good", color: "#ffd60a" },
+  { label: "Strong", color: "#30d158" },
+  { label: "Excellent", color: "#30d158" },
 ];
 
 function ResetContent() {
@@ -128,8 +128,8 @@ function ResetContent() {
         {loading ? "Updating..." : "Update password"}
       </button>
 
-      <p className="pt-1 text-center font-mono text-xs text-[#666666]">
-        <Link href="/login" className="transition-colors hover:text-white">
+      <p className="pt-1 text-center font-mono text-xs text-ink-tertiary">
+        <Link href="/login" className="transition-colors hover:text-ink">
           &larr; Back to sign in
         </Link>
       </p>
@@ -145,7 +145,7 @@ export default function Reset() {
     >
       <Suspense
         fallback={
-          <p className="text-center font-mono text-xs text-[#666666]">
+          <p className="text-center font-mono text-xs text-ink-tertiary">
             Loading reset session...
           </p>
         }

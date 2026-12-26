@@ -1,4 +1,4 @@
-import type { Config } from 'tailwindcss';
+﻿import type { Config } from 'tailwindcss';
 
 const config: Config = {
   content: ['./src/**/*.{js,ts,jsx,tsx,mdx}'],
@@ -6,87 +6,85 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        canvas: 'rgb(var(--canvas) / <alpha-value>)',
+        surface: {
+          DEFAULT: 'rgb(var(--surface) / <alpha-value>)',
+          elevated: 'rgb(var(--surface-elevated) / <alpha-value>)',
+          muted: 'rgb(var(--surface-muted) / <alpha-value>)',
+          hover: 'rgb(var(--surface-hover) / <alpha-value>)',
+        },
+        ink: {
+          DEFAULT: 'rgb(var(--ink) / <alpha-value>)',
+          secondary: 'rgb(var(--ink-secondary) / <alpha-value>)',
+          tertiary: 'rgb(var(--ink-tertiary) / <alpha-value>)',
+          inverse: 'rgb(var(--ink-inverse) / <alpha-value>)',
+        },
+        line: {
+          DEFAULT: 'var(--line)',
+          strong: 'var(--line-strong)',
+        },
+        accent: {
+          DEFAULT: 'rgb(var(--accent) / <alpha-value>)',
+          hover: 'rgb(var(--accent-hover) / <alpha-value>)',
+          soft: 'var(--accent-soft)',
+        },
+        success: {
+          DEFAULT: 'rgb(var(--success) / <alpha-value>)',
+          soft: 'var(--success-soft)',
+        },
+        danger: {
+          DEFAULT: 'rgb(var(--danger) / <alpha-value>)',
+          soft: 'var(--danger-soft)',
+        },
+        warn: {
+          DEFAULT: 'rgb(var(--warn) / <alpha-value>)',
+          soft: 'var(--warn-soft)',
+        },
         brand: {
+          DEFAULT: '#0a84ff',
           50: '#eef6ff',
           100: '#d9edff',
-          200: '#b9ddff',
-          300: '#8ec8ff',
-          400: '#52a8ff',
-          500: '#52a8ff',
-          DEFAULT: '#52a8ff',
-          600: '#2f8fe6',
-          700: '#2674b8',
-          800: '#1f5c93',
-          900: '#1c4d7a',
-          glow: '#52a8ff',
-        },
-        primary: {
-          DEFAULT: '#52a8ff',
-          dark: '#2f8fe6',
-          light: '#8ec8ff',
-        },
-        ink: '#000000',
-        panel: '#0a0a0a',
-        chip: '#1f1f1f',
-        accent: {
-          DEFAULT: '#52a8ff',
-          blue: '#52a8ff',
-          green: '#62c073',
-          cyan: '#52a8ff',
-          emerald: '#62c073',
-          amber: '#f5b544',
-          rose: '#f43f5e',
-          purple: '#a78bfa',
-        },
-        success: '#62c073',
-        metric: '#999999',
-        onwhite: '#121212',
-        surface: {
-          DEFAULT: '#000000',
-          light: '#0a0a0a',
-          dark: '#000000',
-          card: '#0a0a0a',
-          hover: '#141414',
-        },
-        line: 'rgba(255, 255, 255, 0.145)',
-        muted: {
-          DEFAULT: '#999999',
-          dark: '#666666',
-          light: '#d4d4d4',
+          500: '#0a84ff',
+          600: '#0071e3',
+          700: '#005bb5',
         },
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
-        display: ['"Inter Display"', '"Inter Tight"', 'Inter', 'system-ui', 'sans-serif'],
-        mono: ['"Geist Mono"', '"JetBrains Mono"', '"Fira Code"', 'ui-monospace', 'SFMono-Regular', 'Consolas', 'monospace'],
+        sans: ['var(--font-jakarta)', 'Plus Jakarta Sans', '-apple-system', 'BlinkMacSystemFont', 'SF Pro Text', 'SF Pro Display', 'sans-serif'],
+        display: ['var(--font-jakarta)', 'Plus Jakarta Sans', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+        mono: ['var(--font-jetbrains)', 'JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
       },
-      animation: {
-        'pulse-glow': 'pulseGlow 3s infinite ease-in-out',
-        float: 'float 6s ease-in-out infinite',
-        shimmer: 'shimmer 2.5s infinite linear',
-        'spin-slow': 'spin 12s linear infinite',
+      borderRadius: {
+        '2xl': '1rem',
+        '3xl': '1.5rem',
+      },
+      boxShadow: {
+        'soft': '0 1px 2px rgba(0,0,0,0.04), 0 4px 12px rgba(0,0,0,0.03)',
+        'soft-md': '0 2px 4px rgba(0,0,0,0.04), 0 10px 24px rgba(0,0,0,0.06)',
+        'soft-lg': '0 8px 24px rgba(0,0,0,0.08), 0 20px 48px rgba(0,0,0,0.08)',
+        'glow': '0 8px 24px rgba(0, 113, 227, 0.25)',
+        'apple-sm': '0 1px 2px rgba(0, 0, 0, 0.04), 0 1px 1px rgba(0, 0, 0, 0.02)',
+        'apple': '0 1px 3px rgba(0, 0, 0, 0.04), 0 8px 24px -6px rgba(0, 0, 0, 0.06)',
+        'apple-lg': '0 4px 12px rgba(0, 0, 0, 0.06), 0 20px 44px -12px rgba(0, 0, 0, 0.12)',
       },
       keyframes: {
-        pulseGlow: {
-          '0%, 100%': { opacity: '0.4', transform: 'scale(1)' },
-          '50%': { opacity: '0.8', transform: 'scale(1.05)' },
+        'fade-up': {
+          from: { opacity: '0', transform: 'translateY(10px)' },
+          to: { opacity: '1', transform: 'translateY(0)' },
         },
-        float: {
-          '0%, 100%': { transform: 'translateY(0px)' },
-          '50%': { transform: 'translateY(-10px)' },
+        'scale-in': {
+          from: { opacity: '0', transform: 'scale(0.98)' },
+          to: { opacity: '1', transform: 'scale(1)' },
         },
         shimmer: {
           '0%': { backgroundPosition: '-200% 0' },
           '100%': { backgroundPosition: '200% 0' },
         },
       },
-      boxShadow: {
-        'glow-sm': '0 0 15px -3px rgba(82, 168, 255, 0.3)',
-        'glow-md': '0 0 25px -5px rgba(82, 168, 255, 0.4)',
-        'glow-lg': '0 0 40px -8px rgba(82, 168, 255, 0.5)',
-        'glow-cyan': '0 0 25px -5px rgba(82, 168, 255, 0.4)',
-        'glow-emerald': '0 0 25px -5px rgba(98, 192, 115, 0.4)',
-        glass: '0 8px 32px 0 rgba(0, 0, 0, 0.5)',
+      animation: {
+        'fade-up': 'fade-up 0.35s cubic-bezier(0.16, 1, 0.3, 1) both',
+        'scale-in': 'scale-in 0.25s cubic-bezier(0.16, 1, 0.3, 1) both',
+        shimmer: 'shimmer 2.5s infinite linear',
       },
     },
   },

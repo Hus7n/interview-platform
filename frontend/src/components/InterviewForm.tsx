@@ -103,7 +103,7 @@ export default function InterviewForm({
         return;
       }
       if (date.getTime() <= Date.now()) {
-        setError("Pick a date and time in the future — the session is scheduled, not started.");
+        setError("Pick a date and time in the future â€” the session is scheduled, not started.");
         return;
       }
 
@@ -149,7 +149,7 @@ export default function InterviewForm({
     }
   };
 
-  /* ── Post-create summary: report the real invite outcome ── */
+  /* â”€â”€ Post-create summary: report the real invite outcome â”€â”€ */
   if (created) {
     // The backend builds this from FRONTEND_URL so the emailed link and the
     // link shown here are guaranteed identical.
@@ -161,17 +161,17 @@ export default function InterviewForm({
         transition={{ duration: 0.3 }}
         className="space-y-6"
       >
-        <div className="flex items-start gap-3 border border-[#62c073]/40 bg-[#62c073]/10 p-4">
-          <Sparkles className="mt-0.5 h-5 w-5 shrink-0 text-[#62c073]" />
+        <div className="flex items-start gap-3 border border-success/30 bg-success-soft p-4">
+          <Sparkles className="mt-0.5 h-5 w-5 shrink-0 text-success" />
           <div className="min-w-0">
-            <p className="font-display text-sm font-medium text-white">
+            <p className="font-display text-sm font-medium text-ink">
               Session created and invitations dispatched
             </p>
             <p className="metric mt-1 text-xs">
               &ldquo;{created.title}&rdquo; is scheduled for{" "}
               {new Date(created.scheduledAt).toLocaleString()}. It stays{" "}
-              <strong className="text-white">scheduled</strong> until you press
-              Start — nothing is live yet.
+              <strong className="text-ink">scheduled</strong> until you press
+              Start â€” nothing is live yet.
             </p>
           </div>
         </div>
@@ -205,7 +205,7 @@ export default function InterviewForm({
   return (
     <form onSubmit={handleSubmit(submit)} className="space-y-6">
       {error && (
-        <div className="flex items-center gap-2 border border-[#f43f5e]/40 bg-[#f43f5e]/10 p-4 font-mono text-xs text-[#f43f5e]">
+        <div className="flex items-center gap-2 border border-danger/30 bg-danger-soft p-4 font-mono text-xs text-danger">
           <AlertCircle className="h-5 w-5 shrink-0" />
           {error}
         </div>
@@ -214,7 +214,7 @@ export default function InterviewForm({
       {/* Title */}
       <div>
         <label className="label flex items-center gap-1.5">
-          <FileText className="h-3.5 w-3.5 text-[#52a8ff]" /> Interview Title
+          <FileText className="h-3.5 w-3.5 text-accent" /> Interview Title
         </label>
         <input
           className="input font-sans"
@@ -222,14 +222,14 @@ export default function InterviewForm({
           {...register("title")}
         />
         {errors.title && (
-          <p className="mt-1 font-mono text-xs text-[#f43f5e]">{errors.title.message}</p>
+          <p className="mt-1 font-mono text-xs text-danger">{errors.title.message}</p>
         )}
       </div>
 
       {/* Description */}
       <div>
         <label className="label flex items-center gap-1.5">
-          <Sparkles className="h-3.5 w-3.5 text-[#52a8ff]" /> Assessment Details / Scope
+          <Sparkles className="h-3.5 w-3.5 text-accent" /> Assessment Details / Scope
         </label>
         <textarea
           className="input min-h-24 leading-relaxed font-sans"
@@ -242,7 +242,7 @@ export default function InterviewForm({
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <label className="label flex items-center gap-1.5">
-            <Calendar className="h-3.5 w-3.5 text-[#52a8ff]" /> Date & Time
+            <Calendar className="h-3.5 w-3.5 text-accent" /> Date & Time
           </label>
           <input
             type="datetime-local"
@@ -251,7 +251,7 @@ export default function InterviewForm({
             {...register("scheduled_at")}
           />
           {errors.scheduled_at && (
-            <p className="mt-1 font-mono text-xs text-[#f43f5e]">{errors.scheduled_at.message}</p>
+            <p className="mt-1 font-mono text-xs text-danger">{errors.scheduled_at.message}</p>
           )}
           <p className="metric mt-1.5 text-[11px]">
             The room stays closed until this time. You can still join early as the
@@ -261,7 +261,7 @@ export default function InterviewForm({
 
         <div>
           <label className="label flex items-center gap-1.5">
-            <Clock className="h-3.5 w-3.5 text-[#52a8ff]" /> Duration (Minutes)
+            <Clock className="h-3.5 w-3.5 text-accent" /> Duration (Minutes)
           </label>
           <input
             type="number"
@@ -271,7 +271,7 @@ export default function InterviewForm({
             {...register("duration_minutes")}
           />
           {errors.duration_minutes && (
-            <p className="mt-1 font-mono text-xs text-[#f43f5e]">
+            <p className="mt-1 font-mono text-xs text-danger">
               {errors.duration_minutes.message}
             </p>
           )}
@@ -281,9 +281,9 @@ export default function InterviewForm({
       {/* Language Selection */}
       <div>
         <label className="label flex items-center gap-1.5">
-          <Code2 className="h-3.5 w-3.5 text-[#52a8ff]" /> Primary Programming Language
+          <Code2 className="h-3.5 w-3.5 text-accent" /> Primary Programming Language
         </label>
-        <select className="input cursor-pointer bg-[#0a0a0a] font-mono text-xs capitalize" {...register("language")}>
+        <select className="input cursor-pointer bg-surface font-mono text-xs capitalize" {...register("language")}>
           {langs.map((l) => (
             <option key={l} value={l}>
               {l}
@@ -295,10 +295,10 @@ export default function InterviewForm({
       {/* Starter Code */}
       <div>
         <label className="label flex items-center gap-1.5">
-          <Code2 className="h-3.5 w-3.5 text-[#52a8ff]" /> Starter Template Code
+          <Code2 className="h-3.5 w-3.5 text-accent" /> Starter Template Code
         </label>
         <textarea
-          className="input min-h-36 font-mono text-xs leading-relaxed text-[#999999]"
+          className="input min-h-36 font-mono text-xs leading-relaxed text-ink-secondary"
           placeholder="// Paste boilerplate code or function signature for candidate"
           {...register("starter_code")}
         />
@@ -306,7 +306,7 @@ export default function InterviewForm({
 
       {/* Invite candidates at creation time */}
       {isCreate && (
-        <div className="border-t border-white/[0.145] pt-6">
+        <div className="border-t border-line pt-6">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
             <div>
               <h3 className="section-title">Invite participants</h3>
@@ -332,7 +332,7 @@ export default function InterviewForm({
             label="Search workspace"
             onSelect={(u) => setInvitees((prev) => [...prev, u])}
             addedIds={invitees.map((u) => u.id)}
-            placeholder="Search by candidate name or email…"
+            placeholder="Search by candidate name or emailâ€¦"
           />
 
           {invitees.length > 0 && (
@@ -342,13 +342,13 @@ export default function InterviewForm({
                   key={u.id}
                   className="chip chip-active gap-1.5 py-1.5 pl-3 pr-1.5 font-mono"
                 >
-                  {userName(u)} · {inviteRole}
+                  {userName(u)} Â· {inviteRole}
                   <button
                     type="button"
                     onClick={() =>
                       setInvitees((prev) => prev.filter((x) => x.id !== u.id))
                     }
-                    className="grid h-4 w-4 place-items-center text-[#999999] hover:text-[#f43f5e]"
+                    className="grid h-4 w-4 place-items-center text-ink-secondary hover:text-danger"
                     aria-label={`Remove ${userName(u)}`}
                   >
                     <X className="h-3 w-3" />
@@ -376,3 +376,4 @@ export default function InterviewForm({
     </form>
   );
 }
+

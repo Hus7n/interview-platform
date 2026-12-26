@@ -1,370 +1,399 @@
 "use client";
 
-import React, { useState } from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import type { ReactNode } from "react";
 import {
-  Code2,
-  Video,
-  PenTool,
   ArrowRight,
-  ShieldCheck,
-  Zap,
+  CalendarPlus,
   CheckCircle2,
-  Terminal,
-  Award,
+  ClipboardCheck,
+  Code2,
+  PenTool,
+  Play,
+  Video,
 } from "lucide-react";
+import { BrandMark } from "@/components/ui";
 
+/* Anchor equivalents of the reference PrimaryButton / SecondaryButton.
+   Next links keep real navigation while preserving the exact button classes. */
+function PrimaryLink({
+  href,
+  className = "",
+  children,
+}: {
+  href: string;
+  className?: string;
+  children: ReactNode;
+}) {
+  return (
+    <Link
+      href={href}
+      className={`inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-[#0071E3] px-4 py-2.5 text-[14px] font-medium text-white shadow-[0_1px_2px_rgba(0,0,0,0.08)] transition-all duration-150 ease-[cubic-bezier(0.16,1,0.3,1)] hover:bg-[#0066CC] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-45 dark:bg-[#0A84FF] dark:hover:bg-[#409CFF] ${className}`}
+    >
+      {children}
+    </Link>
+  );
+}
 
-const fadeUp = {
-  initial: { opacity: 0, y: 20 },
-  animate: { opacity: 1, y: 0 },
-};
+function SecondaryLink({
+  href,
+  className = "",
+  children,
+}: {
+  href: string;
+  className?: string;
+  children: ReactNode;
+}) {
+  return (
+    <Link
+      href={href}
+      className={`inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-black/[0.1] bg-white px-4 py-2.5 text-[14px] font-medium text-[#1D1D1F] shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition-all duration-150 ease-[cubic-bezier(0.16,1,0.3,1)] hover:bg-[#F2F2F7] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-45 dark:border-white/[0.12] dark:bg-[#2C2C2E] dark:text-[#F5F5F7] dark:hover:bg-[#3A3A3C] ${className}`}
+    >
+      {children}
+    </Link>
+  );
+}
 
 export default function HomePage() {
-  const [activeTab, setActiveTab] = useState<"editor" | "video" | "board">(
-    "editor",
-  );
-
   return (
-    <div className="relative min-h-screen overflow-hidden bg-black text-white">
-      {/* Radial glow + grid */}
-      <div className="glow-radial pointer-events-none absolute inset-0" />
-      <div className="bg-grid-pattern pointer-events-none absolute inset-0 opacity-40" />
+    <div className="min-h-screen bg-[#F5F5F7] text-[#1D1D1F] transition-colors duration-200 dark:bg-[#000000] dark:text-[#F5F5F7]">
+      {/* Hero Section */}
+      <section className="relative mx-auto flex max-w-[1120px] flex-col items-center px-5 pb-16 pt-20 text-center sm:px-8 sm:pt-28 lg:pb-24 lg:pt-32">
+        <div className="animate-apple-in inline-flex items-center gap-2 text-[13px] text-[#5B5B61] dark:text-[#A1A1A6]">
+          <span className="font-semibold text-[#0066CC] dark:text-[#409CFF]">New</span>
+          <span aria-hidden="true">·</span>
+          <span>The calm workspace for technical interviews</span>
+        </div>
 
-      {/* Hero */}
-      <section className="mx-auto max-w-6xl px-4 pb-16 pt-24 text-center sm:px-6 lg:px-8">
-        <motion.div
-          {...fadeUp}
-          transition={{ duration: 0.5 }}
-          className="inline-flex items-center gap-2"
-        >
-          <span className="chip">new</span>
-          <span className="font-mono text-xs text-[#999999]">
-            motion.dev engine · realtime interview OS
+        <h1 className="animate-apple-in mt-6 max-w-3xl text-balance text-[clamp(2.65rem,6vw,4.75rem)] font-semibold leading-[1.06] tracking-[-0.035em] text-[#1D1D1F] dark:text-[#F5F5F7]">
+          Interviews that feel
+          <span className="block text-[#0071E3] dark:text-[#0A84FF]">
+            clear and human.
           </span>
-        </motion.div>
+        </h1>
 
-        <motion.h1
-          {...fadeUp}
-          transition={{ duration: 0.5, delay: 0.08 }}
-          className="mx-auto mt-6 max-w-4xl font-display text-5xl font-medium leading-[1.05] tracking-[-3.36px] text-white sm:text-6xl lg:text-7xl"
-        >
-          Technical interviews,
-          <br />
-          <span className="text-[#52a8ff]">reimagined.</span>
-        </motion.h1>
+        <p className="animate-apple-in mt-6 max-w-2xl text-[17px] leading-[1.6] text-[#5B5B61] sm:text-[18px] dark:text-[#A1A1A6]">
+          InterviewOS brings live video, a collaborative code editor, whiteboard, and
+          structured scorecards into one focused room. So teams can evaluate fairly —
+          and candidates can do their best work.
+        </p>
 
-        <motion.p
-          {...fadeUp}
-          transition={{ duration: 0.5, delay: 0.16 }}
-          className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-[#999999] sm:text-lg"
-        >
-          Low-latency WebRTC video, a collaborative Monaco editor, live
-          whiteboards and instant code execution — one brutalist workspace for
-          evaluating engineers.
-        </motion.p>
-
-        <motion.div
-          {...fadeUp}
-          transition={{ duration: 0.5, delay: 0.24 }}
-          className="mt-10 flex flex-wrap justify-center gap-3"
-        >
-          <Link href="/register" className="btn-square gap-2 px-8 py-3.5">
-            Start Free
+        <div className="animate-apple-in mt-9 flex flex-wrap items-center justify-center gap-3.5">
+          <PrimaryLink href="/register" className="h-12 px-7 text-[15px]">
+            Start for free
             <ArrowRight className="h-4 w-4" />
-          </Link>
-          <Link href="/login" className="btn-secondary px-8 py-3.5">
-            Sign In
-          </Link>
-        </motion.div>
+          </PrimaryLink>
+          <SecondaryLink href="/login" className="h-12 px-6 text-[15px]">
+            <Play className="h-4 w-4 text-[#0071E3] dark:text-[#0A84FF]" />
+            Sign in
+          </SecondaryLink>
+        </div>
 
-        <motion.div
-          {...fadeUp}
-          transition={{ duration: 0.5, delay: 0.32 }}
-          className="mt-10 flex flex-wrap items-center justify-center gap-6 font-mono text-xs text-[#666666]"
-        >
-          {[
-            "WebRTC audio & video",
-            "Monaco multi-language editor",
-            "Socket.io live sync",
-          ].map((t) => (
-            <span key={t} className="flex items-center gap-1.5">
-              <CheckCircle2 className="h-3.5 w-3.5 text-[#62c073]" />
-              {t}
-            </span>
-          ))}
-        </motion.div>
-      </section>
-
-      {/* Workspace showcase with scrim */}
-      <section
-        id="technology"
-        className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8"
-      >
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          className="relative overflow-hidden border border-white/[0.145] bg-[#0a0a0a]"
-        >
-          {/* Window chrome */}
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.145] px-4 py-3">
-            <div className="flex items-center gap-3">
-              <span className="h-2.5 w-2.5 rounded-full bg-[#f43f5e]" />
-              <span className="h-2.5 w-2.5 rounded-full bg-[#f5b544]" />
-              <span className="h-2.5 w-2.5 rounded-full bg-[#62c073]" />
-              <span className="ml-2 font-mono text-xs text-[#666666]">
-                interview-session-3891.ts
-              </span>
-            </div>
-
-            <div className="flex border border-white/[0.145] bg-black p-0.5 text-xs">
-              {(
-                [
-                  ["editor", "Editor", Code2],
-                  ["video", "Video", Video],
-                  ["board", "Board", PenTool],
-                ] as const
-              ).map(([id, label, Icon]) => (
-                <button
-                  key={id}
-                  onClick={() => setActiveTab(id)}
-                  className={`flex items-center gap-1.5 px-3 py-1.5 transition-all ${
-                    activeTab === id
-                      ? "bg-white font-semibold text-[#121212]"
-                      : "text-[#999999] hover:text-white"
-                  }`}
-                >
-                  <Icon className="h-3.5 w-3.5" /> {label}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* Body */}
-          <div className="grid min-h-[380px] gap-4 p-4 lg:grid-cols-3">
-            <div className="relative flex flex-col justify-between overflow-hidden border border-white/[0.145] bg-black p-5 font-mono text-xs lg:col-span-2">
-              <div>
-                <div className="flex items-center justify-between border-b border-white/[0.145] pb-3 text-[#666666]">
-                  <span className="text-[#52a8ff]">
-                    // two-sum · optimized
-                  </span>
-                  <span className="chip">typescript</span>
-                </div>
-                <pre className="mt-4 leading-relaxed text-[#999999]">
-                  <span className="text-[#52a8ff]">function</span>{" "}
-                  <span className="text-white">twoSum</span>(nums:{" "}
-                  <span className="text-[#62c073]">number[]</span>, target:{" "}
-                  <span className="text-[#62c073]">number</span>):{" "}
-                  <span className="text-[#62c073]">number[]</span> &#123;
-                  <br />
-                  &nbsp;&nbsp;
-                  <span className="text-[#52a8ff]">const</span> map ={" "}
-                  <span className="text-[#52a8ff]">new</span>{" "}
-                  <span className="text-white">Map</span>&lt;
-                  <span className="text-[#62c073]">number</span>,{" "}
-                  <span className="text-[#62c073]">number</span>&gt;();
-                  <br />
-                  &nbsp;&nbsp;
-                  <span className="text-[#52a8ff]">for</span> (
-                  <span className="text-[#52a8ff]">let</span> i = 0; i &lt;
-                  nums.length; i++) &#123;
-                  <br />
-                  &nbsp;&nbsp;&nbsp;&nbsp;
-                  <span className="text-[#52a8ff]">const</span> complement =
-                  target - nums[i];
-                  <br />
-                  &nbsp;&nbsp;&nbsp;&nbsp;
-                  <span className="text-[#52a8ff]">if</span> (map.has(complement)) &#123;
-                  <br />
-                  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                  <span className="text-[#52a8ff]">return</span>{" "}
-                  [map.get(complement)!, i];
-                  <br />
-                  &nbsp;&nbsp;&nbsp;&nbsp;&#125;
-                  <br />
-                  &nbsp;&nbsp;&nbsp;&nbsp;map.set(nums[i], i);
-                  <br />
-                  &nbsp;&nbsp;&#125;
-                  <br />
-                  &nbsp;&nbsp;
-                  <span className="text-[#52a8ff]">return</span> [];
-                  <br />
-                  &#125;
-                </pre>
-              </div>
-              <div className="mt-6 flex items-center justify-between border border-white/[0.145] bg-[#0a0a0a] p-3">
-                <span className="flex items-center gap-2 font-mono text-[#62c073]">
-                  <Terminal className="h-4 w-4" />
-                  5/5 cases passed · 0.42ms
-                </span>
-                <button className="btn-square gap-1.5 py-1.5">
-                  <Terminal className="h-3.5 w-3.5" /> Run Tests
-                </button>
-              </div>
-
-              {/* Scrim gradient overlay for hero image area */}
-              <div className="scrim pointer-events-none absolute inset-x-0 bottom-0 h-24" />
-            </div>
-
-            <div className="flex flex-col justify-between gap-4">
-              <div className="flex h-44 flex-col justify-between border border-white/[0.145] bg-[#0a0a0a] p-4">
-                <div className="flex items-center justify-between">
-                  <span className="chip chip-success">
-                    <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#62c073]" />
-                    live
-                  </span>
-                  <span className="font-mono text-xs text-[#999999]">
-                    alex.morgan
-                  </span>
-                </div>
-                <div className="mx-auto grid h-16 w-16 place-items-center bg-white text-xl font-semibold text-[#121212]">
-                  AM
-                </div>
-                <div className="flex justify-center gap-2 font-mono text-[10px] text-[#666666]">
-                  <span className="border border-white/[0.145] px-2 py-0.5">
-                    cam on
-                  </span>
-                  <span className="border border-white/[0.145] px-2 py-0.5">
-                    mic on
-                  </span>
-                </div>
-              </div>
-
-              <div className="flex-1 border border-white/[0.145] bg-[#0a0a0a] p-4">
-                <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-[#999999]">
-                  <Award className="h-3.5 w-3.5 text-[#52a8ff]" />
-                  evaluator note
-                </div>
-                <p className="mt-2 text-xs leading-relaxed text-[#666666]">
-                  Hash-map approach, optimal O(n). Clear communication of trade
-                 -offs; strong system-design follow-up.
-                </p>
-              </div>
-            </div>
-          </div>
-        </motion.div>
-      </section>
-
-      {/* Features */}
-      <section id="features" className="mx-auto max-w-6xl px-4 py-24 sm:px-6 lg:px-8">
-        <div className="max-w-2xl">
-          <span className="font-mono text-xs uppercase tracking-wider text-[#52a8ff]">
-            // features
+        <div className="animate-apple-in mt-9 flex flex-wrap items-center justify-center gap-x-7 gap-y-2.5 text-[13px] font-medium text-[#5B5B61] dark:text-[#A1A1A6]">
+          <span className="inline-flex items-center gap-1.5">
+            <CheckCircle2 className="h-4 w-4 text-[#15803D] dark:text-[#30D158]" />
+            Live video rooms
           </span>
-          <h2 className="mt-3 font-display text-3xl font-medium tracking-[-2px] text-white sm:text-4xl">
-            Engineered for modern engineering teams
-          </h2>
-          <p className="mt-3 text-sm text-[#999999] sm:text-base">
-            Everything you need to evaluate candidates fairly, efficiently and
-            collaboratively.
-          </p>
-        </div>
-
-        <div className="mt-12 grid gap-px border border-white/[0.145] bg-white/[0.145] md:grid-cols-3">
-          {[
-            {
-              icon: Video,
-              title: "WebRTC Video & Audio",
-              desc: "Peer-to-peer low-latency media with instant screen sharing.",
-            },
-            {
-              icon: Code2,
-              title: "Monaco Code Workspace",
-              desc: "12+ languages with real-time multi-cursor sync.",
-            },
-            {
-              icon: PenTool,
-              title: "Interactive Whiteboard",
-              desc: "Collaborative canvas for system design and diagrams.",
-            },
-            {
-              icon: ShieldCheck,
-              title: "Structured Scorecards",
-              desc: "Standardized ratings, private notes and recommendations.",
-            },
-            {
-              icon: Zap,
-              title: "Instant Code Execution",
-              desc: "Run code against test cases with runtime metrics.",
-            },
-            {
-              icon: Terminal,
-              title: "Motion.dev Animation",
-              desc: "Spring physics, 60 FPS transitions, inspector tools.",
-            },
-          ].map((f, idx) => {
-            const Icon = f.icon;
-            return (
-              <motion.div
-                key={f.title}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-60px" }}
-                transition={{ duration: 0.4, delay: idx * 0.05 }}
-                className="group bg-[#0a0a0a] p-6 transition-colors hover:bg-[#141414]"
-              >
-                <div className="grid h-10 w-10 place-items-center border border-white/[0.145] bg-black text-[#52a8ff] transition-colors group-hover:border-[#52a8ff]/50">
-                  <Icon className="h-5 w-5" />
-                </div>
-                <h3 className="mt-5 font-display text-base font-medium tracking-[-1px] text-white">
-                  {f.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#999999]">
-                  {f.desc}
-                </p>
-              </motion.div>
-            );
-          })}
+          <span className="inline-flex items-center gap-1.5">
+            <CheckCircle2 className="h-4 w-4 text-[#15803D] dark:text-[#30D158]" />
+            Real-time code editor
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <CheckCircle2 className="h-4 w-4 text-[#15803D] dark:text-[#30D158]" />
+            Structured feedback
+          </span>
         </div>
       </section>
 
-      {/* CTA band */}
-      <section className="border-y border-white/[0.145] bg-[#0a0a0a]">
-        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-4 py-14 sm:px-6 md:flex-row md:items-center lg:px-8">
-          <div>
-            <h2 className="font-display text-2xl font-medium tracking-[-2px] text-white sm:text-3xl">
-              Ready to run your next loop?
+      {/* Product Preview Showcase (#overview) */}
+      <section
+        id="overview"
+        className="mx-auto max-w-[1120px] scroll-mt-20 px-5 pb-20 sm:px-8 lg:pb-28"
+      >
+        <div className="apple-card-elevated overflow-hidden rounded-[26px]">
+          {/* macOS-inspired window chrome */}
+          <div className="flex h-12 items-center justify-between border-b border-black/[0.07] bg-[#FBFBFD] px-5 dark:border-white/[0.09] dark:bg-[#141416]">
+            <div className="flex items-center gap-2" aria-hidden="true">
+              <span className="h-2.5 w-2.5 rounded-full bg-black/[0.12] dark:bg-white/[0.16]" />
+              <span className="h-2.5 w-2.5 rounded-full bg-black/[0.12] dark:bg-white/[0.16]" />
+              <span className="h-2.5 w-2.5 rounded-full bg-black/[0.12] dark:bg-white/[0.16]" />
+            </div>
+            <div className="hidden items-center gap-2 font-mono text-[12px] text-[#6E6E73] sm:flex dark:text-[#8E8E93]">
+              <span>Senior Full Stack Round</span>
+              <span aria-hidden="true">·</span>
+              <span>JavaScript</span>
+            </div>
+            <Link
+              href="/dashboard"
+              className="cursor-pointer text-[12px] font-medium text-[#0066CC] hover:underline dark:text-[#409CFF]"
+            >
+              Open workspace →
+            </Link>
+          </div>
+
+          {/* Mini Workspace Preview Grid */}
+          <div className="grid grid-cols-1 divide-y divide-black/[0.07] bg-white lg:grid-cols-[220px_minmax(0,1fr)_270px] lg:divide-x lg:divide-y-0 dark:divide-white/[0.09] dark:bg-[#111113]">
+            {/* Left preview rail */}
+            <div className="space-y-4 p-5">
+              <div className="text-[11px] font-semibold text-[#6E6E73] dark:text-[#8E8E93]">
+                Participants · 2
+              </div>
+              <div className="space-y-2.5">
+                <div className="flex items-center gap-2.5">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#1D1D1F] text-[11px] font-semibold text-white dark:bg-[#2C2C2E]">
+                    AM
+                  </span>
+                  <div className="min-w-0">
+                    <div className="truncate text-[13px] font-medium text-[#1D1D1F] dark:text-[#F5F5F7]">
+                      Alex Morgan
+                    </div>
+                    <div className="text-[11px] text-[#6E6E73] dark:text-[#8E8E93]">
+                      Interviewer
+                    </div>
+                  </div>
+                </div>
+                <div className="flex items-center gap-2.5">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#0071E3] text-[11px] font-semibold text-white dark:bg-[#0A84FF]">
+                    JD
+                  </span>
+                  <div className="min-w-0">
+                    <div className="truncate text-[13px] font-medium text-[#1D1D1F] dark:text-[#F5F5F7]">
+                      John Doe
+                    </div>
+                    <div className="text-[11px] text-[#6E6E73] dark:text-[#8E8E93]">
+                      Candidate
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div className="pt-2">
+                <div className="flex aspect-[16/10] items-center justify-center rounded-xl border border-black/[0.08] bg-[#F5F5F7] text-[11px] font-medium text-[#6E6E73] dark:border-white/[0.1] dark:bg-[#1C1C1E] dark:text-[#A1A1A6]">
+                  <Video className="mr-1.5 h-3.5 w-3.5 text-[#0071E3] dark:text-[#0A84FF]" />
+                  Camera ready
+                </div>
+              </div>
+            </div>
+
+            {/* Center code preview */}
+            <div className="flex flex-col">
+              <div className="flex items-center justify-between border-b border-black/[0.06] bg-[#FAFAFC] px-5 py-2.5 text-[12px] dark:border-white/[0.08] dark:bg-[#141416]">
+                <span className="font-mono text-[#5B5B61] dark:text-[#A1A1A6]">
+                  solution.js
+                </span>
+                <span className="font-medium text-[#15803D] dark:text-[#30D158]">
+                  2 of 2 tests passed
+                </span>
+              </div>
+              <pre className="overflow-x-auto p-5 font-mono text-[13px] leading-[1.7] text-[#1D1D1F] dark:text-[#F5F5F7]">
+                <code>{`function twoSum(nums, target) {
+  const seen = new Map();
+  for (let i = 0; i < nums.length; i++) {
+    const complement = target - nums[i];
+    if (seen.has(complement)) {
+      return [seen.get(complement), i];
+    }
+    seen.set(nums[i], i);
+  }
+  return [];
+}`}</code>
+              </pre>
+              <div className="mt-auto border-t border-black/[0.06] bg-[#FBFBFD] px-5 py-2.5 font-mono text-[12px] text-[#5B5B61] dark:border-white/[0.08] dark:bg-[#141416] dark:text-[#A1A1A6]">
+                Output: [0, 1] · Completed in 1ms
+              </div>
+            </div>
+
+            {/* Right scorecard snippet */}
+            <div className="flex flex-col justify-between space-y-5 p-5">
+              <div className="space-y-3">
+                <div className="text-[11px] font-semibold text-[#6E6E73] dark:text-[#8E8E93]">
+                  Evaluation Preview
+                </div>
+                <div className="space-y-2.5 text-[13px]">
+                  <div className="flex items-center justify-between">
+                    <span className="text-[#5B5B61] dark:text-[#A1A1A6]">Technical</span>
+                    <span className="font-mono font-semibold tabular-nums text-[#1D1D1F] dark:text-[#F5F5F7]">
+                      5.0 / 5
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <span className="text-[#5B5B61] dark:text-[#A1A1A6]">Communication</span>
+                    <span className="font-mono font-semibold tabular-nums text-[#1D1D1F] dark:text-[#F5F5F7]">
+                      4.0 / 5
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <span className="text-[#5B5B61] dark:text-[#A1A1A6]">Problem Solving</span>
+                    <span className="font-mono font-semibold tabular-nums text-[#1D1D1F] dark:text-[#F5F5F7]">
+                      5.0 / 5
+                    </span>
+                  </div>
+                </div>
+              </div>
+              <div className="border-t border-black/[0.07] pt-4 dark:border-white/[0.08]">
+                <div className="flex items-center justify-between text-[13px]">
+                  <span className="text-[#5B5B61] dark:text-[#A1A1A6]">Recommendation</span>
+                  <span className="inline-flex items-center gap-1 font-semibold text-[#15803D] dark:text-[#30D158]">
+                    <CheckCircle2 className="h-3.5 w-3.5" />
+                    Hire
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Bento Features Section (#features) */}
+      <section
+        id="features"
+        className="mx-auto max-w-[1120px] scroll-mt-20 px-5 pb-20 sm:px-8 lg:pb-28"
+      >
+        <div className="max-w-xl">
+          <p className="text-[13px] font-medium text-[#0066CC] dark:text-[#409CFF]">
+            Features
+          </p>
+          <h2 className="mt-2 text-balance text-[30px] font-semibold leading-[1.15] tracking-[-0.03em] text-[#1D1D1F] sm:text-[36px] dark:text-[#F5F5F7]">
+            Every tool a calm interview needs. Nothing it does not.
+          </h2>
+        </div>
+
+        <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3">
+          <article className="apple-card flex flex-col justify-between rounded-2xl p-7 md:col-span-2">
+            <div>
+              <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#0071E3]/[0.10] text-[#0066CC] dark:bg-[#0A84FF]/[0.16] dark:text-[#409CFF]">
+                <Code2 className="h-5 w-5" />
+              </span>
+              <h3 className="mt-5 text-[20px] font-semibold tracking-[-0.02em] text-[#1D1D1F] dark:text-[#F5F5F7]">
+                01. Collaborative code editor with live execution
+              </h3>
+              <p className="mt-2 max-w-lg text-[15px] leading-relaxed text-[#5B5B61] dark:text-[#A1A1A6]">
+                Write, run, and verify JavaScript directly inside the browser with a clean
+                console and structured test cases. Switch seamlessly across TypeScript,
+                Python, Go, Java, C++, and SQL templates.
+              </p>
+            </div>
+          </article>
+
+          <article className="apple-card flex flex-col justify-between rounded-2xl p-7">
+            <div>
+              <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#0071E3]/[0.10] text-[#0066CC] dark:bg-[#0A84FF]/[0.16] dark:text-[#409CFF]">
+                <PenTool className="h-5 w-5" />
+              </span>
+              <h3 className="mt-5 text-[20px] font-semibold tracking-[-0.02em] text-[#1D1D1F] dark:text-[#F5F5F7]">
+                02. Shared whiteboard
+              </h3>
+              <p className="mt-2 text-[15px] leading-relaxed text-[#5B5B61] dark:text-[#A1A1A6]">
+                Sketch system architectures, queues, and trees right beside the editor with
+                pen, eraser, color, and undo controls.
+              </p>
+            </div>
+          </article>
+
+          <article className="apple-card flex flex-col justify-between rounded-2xl p-7">
+            <div>
+              <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#16A34A]/[0.10] text-[#15803D] dark:bg-[#30D158]/[0.16] dark:text-[#30D158]">
+                <ClipboardCheck className="h-5 w-5" />
+              </span>
+              <h3 className="mt-5 text-[20px] font-semibold tracking-[-0.02em] text-[#1D1D1F] dark:text-[#F5F5F7]">
+                03. Calibrated scorecards
+              </h3>
+              <p className="mt-2 text-[15px] leading-relaxed text-[#5B5B61] dark:text-[#A1A1A6]">
+                Rate technical depth, communication, and problem solving on a consistent
+                rubric with clear Hire or No Hire recommendations.
+              </p>
+            </div>
+          </article>
+
+          <article className="apple-card flex flex-col justify-between rounded-2xl p-7 md:col-span-2">
+            <div>
+              <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-black/[0.06] text-[#1D1D1F] dark:bg-white/[0.10] dark:text-[#F5F5F7]">
+                <CalendarPlus className="h-5 w-5" />
+              </span>
+              <h3 className="mt-5 text-[20px] font-semibold tracking-[-0.02em] text-[#1D1D1F] dark:text-[#F5F5F7]">
+                04. Effortless scheduling & invitations
+              </h3>
+              <p className="mt-2 max-w-lg text-[15px] leading-relaxed text-[#5B5B61] dark:text-[#A1A1A6]">
+                Pick a date, duration, and starter code once. Invite candidates and
+                interviewers from the workspace directory, share a direct room link, and
+                keep every round organized in one calm dashboard.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      {/* Platform Section (#platform, with #workspace anchor for the public nav) */}
+      <section
+        id="platform"
+        className="border-t border-black/[0.07] bg-white/60 dark:border-white/[0.08] dark:bg-[#141416]/60"
+      >
+        <span id="workspace" aria-hidden="true" className="block scroll-mt-20" />
+        <div className="mx-auto flex max-w-[1120px] flex-col items-center gap-8 px-5 py-20 text-center sm:px-8 lg:py-24">
+          <div className="max-w-2xl space-y-3">
+            <p className="text-[13px] font-medium text-[#0066CC] dark:text-[#409CFF]">
+              Platform
+            </p>
+            <h2 className="text-balance text-[30px] font-semibold leading-[1.15] tracking-[-0.03em] text-[#1D1D1F] sm:text-[38px] dark:text-[#F5F5F7]">
+              Ready for your next technical round.
             </h2>
-            <p className="mt-2 font-mono text-xs text-[#999999]">
-              Free for interviewers · no credit card required
+            <p className="text-[16px] leading-relaxed text-[#5B5B61] dark:text-[#A1A1A6]">
+              Designed with balanced contrast in both light and dark modes, keyboard-first
+              navigation, and crisp typography so every participant stays focused.
             </p>
           </div>
-          <div className="flex gap-3">
-            <Link href="/register" className="btn-square gap-2 px-6 py-3">
-              Create Account
+          <div className="flex flex-wrap items-center justify-center gap-3.5">
+            <PrimaryLink href="/register" className="h-12 px-7 text-[15px]">
+              Start for free
               <ArrowRight className="h-4 w-4" />
-            </Link>
-            <Link href="/login" className="btn-secondary px-6 py-3">
-              Sign In
-            </Link>
+            </PrimaryLink>
+            <SecondaryLink href="/dashboard" className="h-12 px-6 text-[15px]">
+              Explore workspace
+            </SecondaryLink>
           </div>
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="py-12">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 text-xs text-[#666666] sm:flex-row sm:px-6 lg:px-8">
-          <div className="flex items-center gap-2 font-mono">
-            <Code2 className="h-4 w-4 text-[#52a8ff]" />
-            InterviewOS © {new Date().getFullYear()}
+      {/* Quiet Footer */}
+      <footer className="border-t border-black/[0.07] bg-[#F5F5F7] dark:border-white/[0.08] dark:bg-[#000000]">
+        <div className="mx-auto flex max-w-[1120px] flex-col items-center justify-between gap-4 px-5 py-8 text-[13px] text-[#5B5B61] sm:flex-row sm:px-8 dark:text-[#A1A1A6]">
+          <Link
+            href="/"
+            className="flex items-center gap-2 font-medium text-[#1D1D1F] dark:text-[#F5F5F7]"
+          >
+            <BrandMark size="sm" />
+            <span>InterviewOS</span>
+          </Link>
+          <div className="flex items-center gap-6">
+            <Link
+              href="/#overview"
+              className="cursor-pointer hover:text-[#1D1D1F] dark:hover:text-[#F5F5F7]"
+            >
+              Overview
+            </Link>
+            <Link
+              href="/#features"
+              className="cursor-pointer hover:text-[#1D1D1F] dark:hover:text-[#F5F5F7]"
+            >
+              Features
+            </Link>
+            <Link
+              href="/#platform"
+              className="cursor-pointer hover:text-[#1D1D1F] dark:hover:text-[#F5F5F7]"
+            >
+              Platform
+            </Link>
+            <Link
+              href="/login"
+              className="cursor-pointer hover:text-[#1D1D1F] dark:hover:text-[#F5F5F7]"
+            >
+              Sign in
+            </Link>
           </div>
-          <div className="flex gap-6">
-            <Link href="/login" className="transition-colors hover:text-white">
-              Sign In
-            </Link>
-            <Link href="/register" className="transition-colors hover:text-white">
-              Register
-            </Link>
-            <Link href="/dashboard" className="transition-colors hover:text-white">
-              Dashboard
-            </Link>
-          </div>
+          <p className="text-[12px] text-[#6E6E73] dark:text-[#8E8E93]">
+            © {new Date().getFullYear()} InterviewOS
+          </p>
         </div>
       </footer>
-
     </div>
   );
 }

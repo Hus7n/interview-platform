@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -27,6 +27,13 @@ export default function Login() {
   const { login } = useAuth();
   const r = useRouter();
   const [error, setError] = useState("");
+  const [registered, setRegistered] = useState(false);
+
+  useEffect(() => {
+    setRegistered(
+      new URLSearchParams(window.location.search).get("registered") === "1",
+    );
+  }, []);
 
   const {
     register,
@@ -40,7 +47,15 @@ export default function Login() {
       const u = await login(v.email, v.password);
       r.replace(u.role === "admin" ? "/admin" : "/dashboard");
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Unable to sign in");
+      const err = e as { code?: string; message?: string };
+      if (
+        err.code === "EMAIL_NOT_VERIFIED" ||
+        err.message?.toLowerCase().includes("verified")
+      ) {
+        setError("Please verify your email using the link we sent, then sign in again.");
+      } else {
+        setError(e instanceof Error ? e.message : "Unable to sign in");
+      }
     }
   };
 
@@ -49,13 +64,19 @@ export default function Login() {
       title="Welcome Back"
       subtitle="Sign in to access your technical interview workspace."
     >
+      {registered && (
+        <div className="mb-4 border border-success/30 bg-success-soft p-3 font-mono text-xs text-success">
+          Account created successfully — sign in to continue.
+        </div>
+      )}
+
       <form onSubmit={handleSubmit(submit)} className="space-y-4">
         <div>
           <label className="label">
             Work Email
           </label>
           <div className="relative">
-            <Mail className="absolute left-3.5 top-3 h-4 w-4 text-[#666666]" />
+            <Mail className="absolute left-3.5 top-3 h-4 w-4 text-ink-tertiary" />
             <input
               className="input pl-10 font-mono"
               type="email"
@@ -64,7 +85,7 @@ export default function Login() {
             />
           </div>
           {errors.email && (
-            <p className="mt-1 font-mono text-xs text-[#f43f5e]">{errors.email.message}</p>
+            <p className="mt-1 font-mono text-xs text-danger">{errors.email.message}</p>
           )}
         </div>
 
@@ -74,7 +95,7 @@ export default function Login() {
               Password
             </label>
             <Link
-              className="font-mono text-xs text-[#52a8ff] hover:underline"
+              className="font-mono text-xs text-accent hover:underline"
               href="/forgot-password"
             >
               Forgot password?
@@ -82,18 +103,18 @@ export default function Login() {
           </div>
           <PasswordInput
             icon={<Lock />}
-            placeholder="••••••••"
+            placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢"
             {...register("password")}
           />
           {errors.password && (
-            <p className="mt-1 font-mono text-xs text-[#f43f5e]">
+            <p className="mt-1 font-mono text-xs text-danger">
               {errors.password.message}
             </p>
           )}
         </div>
 
         {error && (
-          <div className="flex items-center gap-2 border border-[#f43f5e]/40 bg-[#f43f5e]/10 p-3 font-mono text-xs text-[#f43f5e]">
+          <div className="flex items-center gap-2 border border-danger/30 bg-danger-soft p-3 font-mono text-xs text-danger">
             <AlertCircle className="h-4 w-4 shrink-0" />
             {error}
           </div>
@@ -113,10 +134,10 @@ export default function Login() {
         </button>
       </form>
 
-      <div className="mt-6 border-t border-white/[0.145] pt-4 text-center">
-        <p className="text-xs text-[#999999]">
+      <div className="mt-6 border-t border-line pt-4 text-center">
+        <p className="text-xs text-ink-secondary">
           Don't have an account yet?{" "}
-          <Link className="font-mono text-[#52a8ff] hover:underline" href="/register">
+          <Link className="font-mono text-accent hover:underline" href="/register">
             Create Account
           </Link>
         </p>
@@ -124,3 +145,4 @@ export default function Login() {
     </AuthLayout>
   );
 }
+

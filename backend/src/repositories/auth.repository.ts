@@ -135,6 +135,17 @@ export const authRepository = {
         return rows[0] ?? null;
     },
 
+    async verifyEmailById(userId : string){
+        const {rows} = await query(
+        `UPDATE users SET email_verified = TRUE,
+         verify_token = NULL, verify_token_expires = NULL,
+         updated_at = NOW()
+         WHERE id = $1 AND email_verified = FALSE
+         RETURNING id`,[userId]
+        );
+        return rows[0] ?? null;
+    },
+
     async setResetToken(userId : string , tokenHash: string , expiresAt : Date){
         await query(
         `UPDATE users SET reset_token = $1,

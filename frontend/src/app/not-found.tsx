@@ -6,8 +6,7 @@ import { ArrowLeft, Code2 } from "lucide-react";
 
 export default function NotFound() {
   return (
-    <main className="relative grid min-h-screen place-items-center overflow-hidden bg-black px-4 text-white">
-      <div className="glow-radial pointer-events-none absolute inset-0" />
+    <main className="relative grid min-h-screen place-items-center overflow-hidden bg-canvas px-4 text-ink">
       <div className="bg-grid-pattern pointer-events-none absolute inset-0 opacity-40" />
 
       <motion.div
@@ -20,7 +19,7 @@ export default function NotFound() {
           href="/"
           className="mx-auto mb-6 flex w-fit items-center gap-2.5 font-display text-lg font-medium tracking-[-1px]"
         >
-          <span className="grid h-8 w-8 place-items-center bg-white text-[#121212]">
+          <span className="grid h-8 w-8 place-items-center bg-surface text-ink shadow-soft border border-line">
             <Code2 className="h-4 w-4" />
           </span>
           InterviewOS
@@ -28,13 +27,13 @@ export default function NotFound() {
         </Link>
 
         <div className="card p-8 text-center">
-          <p className="font-mono text-5xl font-medium tracking-[-3px] text-[#52a8ff]">
+          <p className="font-mono text-5xl font-medium tracking-[-3px] text-accent">
             404
           </p>
           <h1 className="mt-4 text-xl font-medium tracking-[-1.5px]">
             Route not found
           </h1>
-          <p className="mt-2 text-sm leading-relaxed text-[#999999]">
+          <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
             This page never made it into the build. The link may be outdated, or the
             route was renamed.
           </p>
@@ -49,8 +48,8 @@ export default function NotFound() {
           </div>
         </div>
 
-        <p className="mt-6 text-center font-mono text-xs text-[#666666]">
-          Encrypted sessions · JWT auth · Role-based access
+        <p className="mt-6 text-center font-mono text-xs text-ink-tertiary">
+          Encrypted sessions Â· JWT auth Â· Role-based access
         </p>
       </motion.div>
     </main>

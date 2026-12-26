@@ -7,6 +7,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useAuth } from "@/hooks/useAuth";
+import { getToken } from "@/lib/api";
 import {
   User as UserIcon,
   Mail,
@@ -57,8 +58,15 @@ export default function Register() {
   const submit = async (v: FormValues) => {
     try {
       setError("");
-      await signup(v);
-      r.replace("/login?registered=1");
+      const u = await signup(v);
+      // In dev the backend returns a ready session; skip the extra login step.
+      r.replace(
+        getToken()
+          ? u.role === "admin"
+            ? "/admin"
+            : "/dashboard"
+          : "/login?registered=1",
+      );
     } catch (e) {
       setError(e instanceof Error ? e.message : "Unable to create account");
     }
@@ -75,7 +83,7 @@ export default function Register() {
             Full Name
           </label>
           <div className="relative">
-            <UserIcon className="absolute left-3.5 top-3 h-4 w-4 text-[#666666]" />
+            <UserIcon className="absolute left-3.5 top-3 h-4 w-4 text-ink-tertiary" />
             <input
               className="input pl-10 font-mono"
               placeholder="Alex Morgan"
@@ -83,7 +91,7 @@ export default function Register() {
             />
           </div>
           {errors.displayName && (
-            <p className="mt-1 font-mono text-xs text-[#f43f5e]">
+            <p className="mt-1 font-mono text-xs text-danger">
               {errors.displayName.message}
             </p>
           )}
@@ -94,7 +102,7 @@ export default function Register() {
             Work Email
           </label>
           <div className="relative">
-            <Mail className="absolute left-3.5 top-3 h-4 w-4 text-[#666666]" />
+            <Mail className="absolute left-3.5 top-3 h-4 w-4 text-ink-tertiary" />
             <input
               className="input pl-10 font-mono"
               type="email"
@@ -103,7 +111,7 @@ export default function Register() {
             />
           </div>
           {errors.email && (
-            <p className="mt-1 font-mono text-xs text-[#f43f5e]">{errors.email.message}</p>
+            <p className="mt-1 font-mono text-xs text-danger">{errors.email.message}</p>
           )}
         </div>
 
@@ -117,7 +125,7 @@ export default function Register() {
               {...register("password")}
             />
           {errors.password && (
-            <p className="mt-1 font-mono text-xs text-[#f43f5e]">
+            <p className="mt-1 font-mono text-xs text-danger">
               {errors.password.message}
             </p>
           )}
@@ -128,9 +136,9 @@ export default function Register() {
             Platform Role
           </label>
           <div className="relative">
-            <ShieldCheck className="absolute left-3.5 top-3 h-4 w-4 text-[#666666]" />
+            <ShieldCheck className="absolute left-3.5 top-3 h-4 w-4 text-ink-tertiary" />
             <select
-              className="input pl-10 bg-[#0a0a0a] cursor-pointer font-mono"
+              className="input pl-10 bg-surface cursor-pointer font-mono"
               {...register("role")}
             >
               <option value="candidate">Candidate (Taking Interviews)</option>
@@ -140,7 +148,7 @@ export default function Register() {
         </div>
 
         {error && (
-          <div className="flex items-center gap-2 border border-[#f43f5e]/40 bg-[#f43f5e]/10 p-3 font-mono text-xs text-[#f43f5e]">
+          <div className="flex items-center gap-2 border border-danger/30 bg-danger-soft p-3 font-mono text-xs text-danger">
             <AlertCircle className="h-4 w-4 shrink-0" />
             {error}
           </div>
@@ -160,10 +168,10 @@ export default function Register() {
         </button>
       </form>
 
-      <div className="mt-6 border-t border-white/[0.145] pt-4 text-center">
-        <p className="text-xs text-[#999999]">
+      <div className="mt-6 border-t border-line pt-4 text-center">
+        <p className="text-xs text-ink-secondary">
           Already have an account?{" "}
-          <Link className="font-mono text-[#52a8ff] hover:underline" href="/login">
+          <Link className="font-mono text-accent hover:underline" href="/login">
             Sign In
           </Link>
         </p>
@@ -171,3 +179,4 @@ export default function Register() {
     </AuthLayout>
   );
 }
+

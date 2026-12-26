@@ -47,15 +47,15 @@ const langs = [
   "csharp",
 ];
 
-const CANVAS_BG = "#000000";
-const ACCENT = "#52a8ff";
+const CANVAS_BG = "#0f0f12";
+const ACCENT = "#0a84ff";
 
 type Message = { userId: string; text: string; createdAt?: string };
 type TestCase = { input: string; expected: string };
 type Point = { x: number; y: number };
 type Note = { id: string; content: string; is_private: boolean };
 
-/* ── Collaborative whiteboard ──────────────────────────────────── */
+/* â”€â”€ Collaborative whiteboard â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 function Whiteboard({
   socket,
   interviewId,
@@ -239,8 +239,8 @@ function Whiteboard({
 
   return (
     <div className="flex min-h-0 flex-1 flex-col">
-      <div className="flex flex-wrap items-center gap-3 border-b border-white/[0.145] bg-black p-2.5">
-        <div className="flex border border-white/[0.145]">
+      <div className="flex flex-wrap items-center gap-3 border-b border-line bg-canvas p-2.5">
+        <div className="flex border border-line">
           {(
             [
               ["pen", "Pen", PenTool],
@@ -252,8 +252,8 @@ function Whiteboard({
               onClick={() => setTool(id)}
               className={`flex items-center gap-1.5 px-3 py-1.5 font-mono text-xs transition-colors ${
                 tool === id
-                  ? "bg-white text-[#121212]"
-                  : "text-[#999999] hover:bg-white/5 hover:text-white"
+                  ? "bg-accent text-white"
+                  : "text-ink-secondary hover:bg-surface-muted hover:text-ink"
               }`}
             >
               <Icon className="h-3.5 w-3.5" /> {label}
@@ -268,7 +268,7 @@ function Whiteboard({
               type="color"
               value={color}
               onChange={(e) => setColor(e.target.value)}
-              className="h-7 w-7 cursor-pointer border border-white/[0.145] bg-transparent p-0"
+              className="h-7 w-7 cursor-pointer border border-line bg-transparent p-0"
             />
           </label>
           <label className="flex items-center gap-2">
@@ -279,7 +279,7 @@ function Whiteboard({
               max="16"
               value={width}
               onChange={(e) => setWidth(Number(e.target.value))}
-              className="h-1 w-24 cursor-pointer accent-[#52a8ff]"
+              className="h-1 w-24 cursor-pointer accent-[rgb(var(--accent))]"
             />
           </label>
         </div>
@@ -296,13 +296,13 @@ function Whiteboard({
         onPointerUp={up}
         onPointerCancel={up}
         onPointerLeave={up}
-        className="min-h-0 w-full flex-1 cursor-crosshair touch-none bg-black"
+        className="min-h-0 w-full flex-1 cursor-crosshair touch-none bg-canvas"
       />
     </div>
   );
 }
 
-/* ── Room ─────────────────────────────────────────────────────── */
+/* â”€â”€ Room â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 export default function InterviewRoom({
   interview,
   user,
@@ -340,7 +340,7 @@ export default function InterviewRoom({
 
   const canManage = user.role === "admin" || user.role === "interviewer";
 
-  /* ── Initial data ── */
+  /* â”€â”€ Initial data â”€â”€ */
   useEffect(() => {
     let alive = true;
 
@@ -378,7 +378,7 @@ export default function InterviewRoom({
     };
   }, [interview.id, interview.starterCode]);
 
-  /* ── Socket wiring ── */
+  /* â”€â”€ Socket wiring â”€â”€ */
   useEffect(() => {
     const s = connectSocket();
     setSocket(s);
@@ -447,7 +447,7 @@ export default function InterviewRoom({
     };
   }, [interview.id, user.id]);
 
-  /* ── Countdown while the session is still scheduled ── */
+  /* â”€â”€ Countdown while the session is still scheduled â”€â”€ */
   useEffect(() => {
     if (interview.status !== "scheduled") return;
     const t = setInterval(() => setNow(Date.now()), 1000);
@@ -467,7 +467,7 @@ export default function InterviewRoom({
     chatEndRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
   }, [messages.length]);
 
-  /* ── WebRTC ── */
+  /* â”€â”€ WebRTC â”€â”€ */
   const startMedia = useCallback(async () => {
     if (streamRef.current) return streamRef.current;
     try {
@@ -601,7 +601,7 @@ export default function InterviewRoom({
     });
   };
 
-  /* ── Chat ── */
+  /* â”€â”€ Chat â”€â”€ */
   const send = () => {
     const text = message.trim();
     if (!text || !socket) return;
@@ -632,7 +632,7 @@ export default function InterviewRoom({
     [],
   );
 
-  /* ── Editor ── */
+  /* â”€â”€ Editor â”€â”€ */
   const saveCode = async () => {
     try {
       await api(`/api/editor/${interview.id}/code`, {
@@ -718,11 +718,11 @@ export default function InterviewRoom({
   };
 
   return (
-    <div className="fixed inset-0 flex flex-col overflow-hidden bg-black font-sans text-white">
-      {/* ── Room header ── */}
-      <div className="flex h-14 shrink-0 items-center justify-between gap-3 border-b border-white/[0.145] bg-black/90 px-3 backdrop-blur-xl sm:px-4">
+    <div className="fixed inset-0 flex flex-col overflow-hidden bg-canvas font-sans text-ink">
+      {/* â”€â”€ Room header â”€â”€ */}
+      <div className="flex h-14 shrink-0 items-center justify-between gap-3 border-b border-line bg-surface/85 px-3 backdrop-blur-xl sm:px-4">
         <div className="flex min-w-0 items-center gap-3">
-          <span className="grid h-8 w-8 shrink-0 place-items-center bg-white text-[#121212]">
+          <span className="grid h-8 w-8 shrink-0 place-items-center bg-accent text-white">
             <Code2 className="h-4 w-4" />
           </span>
           <div className="min-w-0">
@@ -730,7 +730,7 @@ export default function InterviewRoom({
               <span className="truncate">{interview.title}</span>
               {interview.status === "in_progress" ? (
                 <span className="chip chip-success hidden font-mono sm:inline-flex">
-                  <span className="h-1.5 w-1.5 animate-ping rounded-full bg-[#62c073]" />
+                  <span className="h-1.5 w-1.5 animate-ping rounded-full bg-[#30d158]" />
                   {online} live
                 </span>
               ) : (
@@ -740,7 +740,7 @@ export default function InterviewRoom({
               )}
             </p>
             <p className="metric truncate font-mono text-[10px]">
-              room {String(interview.roomId ?? interview.room_id ?? "").slice(0, 8)} ·{" "}
+              room {String(interview.roomId ?? interview.room_id ?? "").slice(0, 8)} Â·{" "}
               {language}
             </p>
           </div>
@@ -796,30 +796,30 @@ export default function InterviewRoom({
         </div>
       )}
 
-      {/* ── Scheduled (not yet live) notice ── */}
+      {/* â”€â”€ Scheduled (not yet live) notice â”€â”€ */}
       {interview.status === "scheduled" && (
         <div className="shrink-0 px-3 pt-3 sm:px-4">
           <Banner tone="info">
-            <strong className="font-semibold text-white">Not started.</strong>{" "}
-            Scheduled for {formatDateTime(interview.scheduledAt)} —{" "}
+            <strong className="font-semibold text-ink">Not started.</strong>{" "}
+            Scheduled for {formatDateTime(interview.scheduledAt)} â€”{" "}
             {countdownParts(interview.scheduledAt, now).isPast
               ? "the start time has arrived."
               : `T-minus ${formatCountdown(interview.scheduledAt, now)}.`}{" "}
             {canManage
-              ? 'Press "Start session" when the candidate is ready — starting early asks for confirmation.'
+              ? 'Press "Start session" when the candidate is ready â€” starting early asks for confirmation.'
               : "Your interviewer will start the session. You can wait here."}
           </Banner>
         </div>
       )}
 
-      {/* ── Workspace grid ── */}
+      {/* â”€â”€ Workspace grid â”€â”€ */}
       <div className="grid min-h-0 flex-1 lg:grid-cols-[280px_minmax(0,1fr)_360px]">
         {/* Left: participants + media */}
-        <aside className="hidden flex-col justify-between border-r border-white/[0.145] bg-black lg:flex">
+        <aside className="hidden flex-col justify-between border-r border-line bg-canvas lg:flex">
           <div className="min-h-0 flex-1 overflow-y-auto p-4">
-            <div className="flex items-center justify-between border-b border-white/[0.145] pb-3">
-              <h3 className="flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-[#999999]">
-                <Users className="h-3.5 w-3.5 text-[#52a8ff]" /> Participants
+            <div className="flex items-center justify-between border-b border-line pb-3">
+              <h3 className="flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-ink-secondary">
+                <Users className="h-3.5 w-3.5 text-accent" /> Participants
               </h3>
               <span className="chip chip-active font-mono">
                 {participants.length}
@@ -830,24 +830,24 @@ export default function InterviewRoom({
               {participants.map((p) => (
                 <div
                   key={p.user_id}
-                  className="flex items-center gap-3 border border-white/[0.145] bg-[#0a0a0a] p-2.5"
+                  className="flex items-center gap-3 border border-line bg-surface p-2.5"
                 >
                   <span className="avatar-square h-8 w-8 font-mono text-[11px]">
                     {(p.display_name || p.email || "U").slice(0, 1).toUpperCase()}
                   </span>
                   <div className="min-w-0 flex-1">
-                    <p className="truncate font-display text-xs font-medium tracking-[-0.5px] text-white">
+                    <p className="truncate font-display text-xs font-medium tracking-[-0.5px] text-ink">
                       {p.display_name || p.email || p.user_id.slice(0, 8)}
                     </p>
                     <p className="metric font-mono text-[10px]">
-                      {p.role} · {p.user_id.slice(0, 8)}
+                      {p.role} Â· {p.user_id.slice(0, 8)}
                     </p>
                   </div>
                 </div>
               ))}
               {!participants.length && (
                 <p className="metric py-4 text-center font-mono text-[11px]">
-                  Waiting for participants…
+                  Waiting for participantsâ€¦
                 </p>
               )}
             </div>
@@ -857,9 +857,9 @@ export default function InterviewRoom({
             </button>
           </div>
 
-          <div className="space-y-3 border-t border-white/[0.145] bg-[#0a0a0a] p-4">
+          <div className="space-y-3 border-t border-line bg-surface p-4">
             <div className="grid grid-cols-2 gap-2">
-              <div className="relative aspect-video overflow-hidden border border-white/[0.145] bg-black">
+              <div className="relative aspect-video overflow-hidden border border-line bg-canvas">
                 <video
                   ref={localRef}
                   muted
@@ -868,22 +868,22 @@ export default function InterviewRoom({
                   className="h-full w-full object-cover"
                 />
                 {!videoOn && (
-                  <span className="absolute inset-0 grid place-items-center font-mono text-[10px] text-[#666666]">
+                  <span className="absolute inset-0 grid place-items-center font-mono text-[10px] text-ink-tertiary">
                     cam off
                   </span>
                 )}
-                <span className="absolute bottom-1 left-1 bg-black/70 px-1.5 py-0.5 font-mono text-[10px] text-white">
+                <span className="absolute bottom-1 left-1 bg-canvas/70 px-1.5 py-0.5 font-mono text-[10px] text-ink">
                   you
                 </span>
               </div>
-              <div className="relative aspect-video overflow-hidden border border-white/[0.145] bg-black">
+              <div className="relative aspect-video overflow-hidden border border-line bg-canvas">
                 <video
                   ref={remoteRef}
                   autoPlay
                   playsInline
                   className="h-full w-full object-cover"
                 />
-                <span className="absolute bottom-1 left-1 bg-black/70 px-1.5 py-0.5 font-mono text-[10px] text-white">
+                <span className="absolute bottom-1 left-1 bg-canvas/70 px-1.5 py-0.5 font-mono text-[10px] text-ink">
                   peer
                 </span>
               </div>
@@ -893,12 +893,12 @@ export default function InterviewRoom({
               <button
                 onClick={() => toggle("video")}
                 className={`btn-secondary flex-1 gap-1.5 px-2 py-2 text-[11px] ${
-                  videoOn ? "" : "border-[#f43f5e]/40 bg-[#f43f5e]/10 text-[#f43f5e]"
+                  videoOn ? "" : "border-danger/30 bg-danger-soft text-danger"
                 }`}
               >
                 {videoOn ? (
                   <>
-                    <Video className="h-3.5 w-3.5 text-[#62c073]" /> Cam
+                    <Video className="h-3.5 w-3.5 text-success" /> Cam
                   </>
                 ) : (
                   <>
@@ -909,12 +909,12 @@ export default function InterviewRoom({
               <button
                 onClick={() => toggle("audio")}
                 className={`btn-secondary flex-1 gap-1.5 px-2 py-2 text-[11px] ${
-                  audioOn ? "" : "border-[#f43f5e]/40 bg-[#f43f5e]/10 text-[#f43f5e]"
+                  audioOn ? "" : "border-danger/30 bg-danger-soft text-danger"
                 }`}
               >
                 {audioOn ? (
                   <>
-                    <Mic className="h-3.5 w-3.5 text-[#62c073]" /> Mic
+                    <Mic className="h-3.5 w-3.5 text-success" /> Mic
                   </>
                 ) : (
                   <>
@@ -927,8 +927,8 @@ export default function InterviewRoom({
         </aside>
 
         {/* Centre: editor */}
-        <section className="flex min-w-0 flex-col overflow-hidden bg-black">
-          <div className="flex h-11 shrink-0 items-center justify-between gap-3 border-b border-white/[0.145] bg-black px-3">
+        <section className="flex min-w-0 flex-col overflow-hidden bg-canvas">
+          <div className="flex h-11 shrink-0 items-center justify-between gap-3 border-b border-line bg-canvas px-3">
             <div className="flex items-center gap-2">
               <span className="metric font-mono text-[11px] uppercase tracking-[0.12em]">
                 lang
@@ -958,8 +958,8 @@ export default function InterviewRoom({
 
           <div className="relative min-h-0 flex-1">
             {loadingCode ? (
-              <div className="grid h-full place-items-center font-mono text-xs text-[#666666]">
-                Loading editor state…
+              <div className="grid h-full place-items-center font-mono text-xs text-ink-tertiary">
+                Loading editor stateâ€¦
               </div>
             ) : (
               <Editor
@@ -978,13 +978,13 @@ export default function InterviewRoom({
                       { token: "number", foreground: "f5b544" },
                     ],
                     colors: {
-                      "editor.background": "#000000",
+                      "editor.background": "#0f0f12",
                       "editor.foreground": "#ffffff",
-                      "editorLineNumber.foreground": "#4a4a4a",
-                      "editorLineNumber.activeForeground": "#52a8ff",
-                      "editor.selectionBackground": "#52a8ff33",
+                      "editorLineNumber.foreground": "#52525b",
+                      "editorLineNumber.activeForeground": "#5eb1ff",
+                      "editor.selectionBackground": "#0a84ff33",
                       "editor.lineHighlightBackground": "#0a0a0a",
-                      "editorCursor.foreground": "#52a8ff",
+                      "editorCursor.foreground": "#5eb1ff",
                     },
                   });
                 }}
@@ -1011,8 +1011,8 @@ export default function InterviewRoom({
         </section>
 
         {/* Right: chat / notes / whiteboard */}
-        <aside className="flex min-h-0 flex-col border-l border-white/[0.145] bg-black">
-          <div className="flex shrink-0 border-b border-white/[0.145]">
+        <aside className="flex min-h-0 flex-col border-l border-line bg-canvas">
+          <div className="flex shrink-0 border-b border-line">
             {(
               [
                 ["chat", "Chat", MessageSquare],
@@ -1024,7 +1024,7 @@ export default function InterviewRoom({
                 key={id}
                 onClick={() => setTab(id)}
                 className={`relative flex flex-1 items-center justify-center gap-1.5 px-3 py-3 font-mono text-[11px] uppercase tracking-[0.1em] transition-colors ${
-                  tab === id ? "text-white" : "text-[#666666] hover:text-[#999999]"
+                  tab === id ? "text-ink" : "text-ink-tertiary hover:text-ink-secondary"
                 }`}
               >
                 <Icon className="h-3.5 w-3.5" />
@@ -1032,7 +1032,7 @@ export default function InterviewRoom({
                 {tab === id && (
                   <motion.span
                     layoutId="roomTab"
-                    className="absolute inset-x-0 -bottom-px h-px bg-[#52a8ff]"
+                    className="absolute inset-x-0 -bottom-px h-px bg-accent"
                     transition={{ type: "spring", stiffness: 380, damping: 32 }}
                   />
                 )}
@@ -1056,8 +1056,8 @@ export default function InterviewRoom({
                         <div
                           className={`max-w-[85%] border px-3 py-2 text-xs leading-relaxed ${
                             isMe
-                              ? "border-[#52a8ff]/40 bg-[#52a8ff]/10 text-white"
-                              : "border-white/[0.145] bg-[#0a0a0a] text-[#999999]"
+                              ? "border-accent/30 bg-accent-soft text-ink"
+                              : "border-line bg-surface text-ink-secondary"
                           }`}
                         >
                           {m.text}
@@ -1068,8 +1068,8 @@ export default function InterviewRoom({
                 </AnimatePresence>
 
                 {typing.filter((id) => id !== user.id).length > 0 && (
-                  <p className="font-mono text-[11px] text-[#52a8ff]">
-                    peer is typing…
+                  <p className="font-mono text-[11px] text-accent">
+                    peer is typingâ€¦
                   </p>
                 )}
 
@@ -1082,14 +1082,14 @@ export default function InterviewRoom({
                 <div ref={chatEndRef} />
               </div>
 
-              <div className="shrink-0 border-t border-white/[0.145] bg-[#0a0a0a] p-3">
+              <div className="shrink-0 border-t border-line bg-surface p-3">
                 <div className="flex gap-2">
                   <input
                     value={message}
                     onChange={(e) => onMessageChange(e.target.value)}
                     onKeyDown={(e) => e.key === "Enter" && send()}
                     className="input py-2 text-xs"
-                    placeholder="Message the room…"
+                    placeholder="Message the roomâ€¦"
                   />
                   <button onClick={send} className="btn-square px-3 py-2" aria-label="Send">
                     <Send className="h-3.5 w-3.5" />
@@ -1116,7 +1116,7 @@ export default function InterviewRoom({
         </aside>
       </div>
 
-      {/* ── Console ── */}
+      {/* â”€â”€ Console â”€â”€ */}
       <AnimatePresence>
         {console_ && (
           <motion.div
@@ -1124,21 +1124,21 @@ export default function InterviewRoom({
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="shrink-0 overflow-hidden border-t border-white/[0.145] bg-[#0a0a0a]"
+            className="shrink-0 overflow-hidden border-t border-line bg-surface"
           >
             <div className="max-h-48 overflow-auto p-4">
-              <div className="mb-2 flex items-center justify-between border-b border-white/[0.145] pb-2">
-                <span className="flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-[#62c073]">
+              <div className="mb-2 flex items-center justify-between border-b border-line pb-2">
+                <span className="flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-success">
                   <Terminal className="h-3.5 w-3.5" /> Console
                 </span>
                 <button
                   onClick={() => setConsole("")}
-                  className="font-mono text-[10px] text-[#666666] hover:text-white"
+                  className="font-mono text-[10px] text-ink-tertiary hover:text-ink"
                 >
                   clear
                 </button>
               </div>
-              <pre className="whitespace-pre-wrap break-words font-mono text-xs text-[#999999]">
+              <pre className="whitespace-pre-wrap break-words font-mono text-xs text-ink-secondary">
                 {console_}
               </pre>
             </div>
@@ -1146,10 +1146,10 @@ export default function InterviewRoom({
         )}
       </AnimatePresence>
 
-      {/* ── Test cases ── */}
-      <div className="shrink-0 border-t border-white/[0.145] bg-black px-3 py-2">
+      {/* â”€â”€ Test cases â”€â”€ */}
+      <div className="shrink-0 border-t border-line bg-canvas px-3 py-2">
         <details className="group">
-          <summary className="flex cursor-pointer list-none items-center gap-2 font-mono text-[11px] uppercase tracking-[0.12em] text-[#666666] hover:text-white">
+          <summary className="flex cursor-pointer list-none items-center gap-2 font-mono text-[11px] uppercase tracking-[0.12em] text-ink-tertiary hover:text-ink">
             <ChevronDown className="h-3.5 w-3.5 transition-transform group-open:rotate-180" />
             Test cases &amp; stdin
           </summary>
@@ -1157,7 +1157,7 @@ export default function InterviewRoom({
             <textarea
               value={stdin}
               onChange={(e) => setStdin(e.target.value)}
-              placeholder="Standard input…"
+              placeholder="Standard inputâ€¦"
               className="input min-h-16 font-mono text-xs"
             />
             <div className="space-y-2">
@@ -1188,7 +1188,7 @@ export default function InterviewRoom({
               <button
                 onClick={() => setTestCases((x) => (x.length > 1 ? x.slice(0, -1) : x))}
                 disabled={testCases.length <= 1}
-                className="btn-secondary gap-1 px-3 py-1.5 text-xs text-[#f43f5e]"
+                className="btn-secondary gap-1 px-3 py-1.5 text-xs text-danger"
               >
                 <Trash2 className="h-3.5 w-3.5" /> Remove
               </button>
@@ -1200,7 +1200,7 @@ export default function InterviewRoom({
   );
 }
 
-/* ── Private evaluator notes ──────────────────────────────────── */
+/* â”€â”€ Private evaluator notes â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 function Notes({
   interviewId,
   initial,
@@ -1255,16 +1255,16 @@ function Notes({
 
   return (
     <div className="flex min-h-0 flex-1 flex-col p-4">
-      <div className="mb-3 flex items-center justify-between border-b border-white/[0.145] pb-2">
-        <span className="flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-[#999999]">
-          <FileText className="h-3.5 w-3.5 text-[#52a8ff]" /> Private notes
+      <div className="mb-3 flex items-center justify-between border-b border-line pb-2">
+        <span className="flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-ink-secondary">
+          <FileText className="h-3.5 w-3.5 text-accent" /> Private notes
         </span>
         <div className="flex items-center gap-2">
           {status && <span className="metric font-mono text-[10px]">{status}</span>}
           <button
             onClick={del}
             disabled={!id}
-            className="btn-secondary px-2.5 py-1 text-[11px] text-[#f43f5e]"
+            className="btn-secondary px-2.5 py-1 text-[11px] text-danger"
           >
             Delete
           </button>
@@ -1277,8 +1277,9 @@ function Notes({
         value={content}
         onChange={(e) => setContent(e.target.value)}
         className="input min-h-0 flex-1 resize-none font-mono text-xs leading-relaxed"
-        placeholder="Capture candidate signals, algorithm notes, strengths & weaknesses…"
+        placeholder="Capture candidate signals, algorithm notes, strengths & weaknessesâ€¦"
       />
     </div>
   );
 }
+

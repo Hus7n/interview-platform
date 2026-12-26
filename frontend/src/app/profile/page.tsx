@@ -105,7 +105,7 @@ function Inner() {
   const lastLogin = u?.lastLoginAt ?? u?.last_login_at;
 
   const attributes: Attributes = [
-    { label: "Platform Role", value: u?.role ?? "—", tone: "accent" },
+    { label: "Platform Role", value: u?.role ?? "â€”", tone: "accent" },
     {
       label: "Email Verification",
       value: verified ? "Verified" : "Pending",
@@ -118,7 +118,7 @@ function Inner() {
     },
     {
       label: "Account Created",
-      value: created ? new Date(created).toLocaleString() : "—",
+      value: created ? new Date(created).toLocaleString() : "â€”",
       tone: "muted",
     },
     {
@@ -151,7 +151,7 @@ function Inner() {
           transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
           className="card mt-7 overflow-hidden"
         >
-          <div className="glow-radial pointer-events-none h-24 w-full" />
+          <div className="h-24 w-full bg-surface-muted/50" />
           <div className="relative -mt-10 flex flex-col items-center gap-5 p-6 sm:flex-row sm:items-end sm:p-8">
             <span className="avatar-square h-20 w-20 overflow-hidden text-2xl">
               {avatarUrl ? (
@@ -162,12 +162,12 @@ function Inner() {
               )}
             </span>
             <div className="min-w-0 flex-1 text-center sm:text-left">
-              <h2 className="flex flex-wrap items-center justify-center gap-2 font-display text-2xl font-medium tracking-[-2px] text-white sm:justify-start">
+              <h2 className="flex flex-wrap items-center justify-center gap-2 font-display text-2xl font-medium tracking-[-2px] text-ink sm:justify-start">
                 {name}
                 <span className="chip chip-active font-mono">{u?.role}</span>
               </h2>
               <p className="metric mt-1.5 flex items-center justify-center gap-2 text-xs sm:justify-start">
-                <Mail className="h-3.5 w-3.5 text-[#666666]" />
+                <Mail className="h-3.5 w-3.5 text-ink-tertiary" />
                 {u?.email}
               </p>
             </div>
@@ -187,7 +187,7 @@ function Inner() {
           <StatTile
             index={0}
             label="Role"
-            value={u?.role ?? "—"}
+            value={u?.role ?? "â€”"}
             icon={ShieldCheck}
             hint="access level granted"
           />
@@ -267,7 +267,7 @@ function Inner() {
           title="System Attributes"
           description="Read-only metadata stored on your account."
         >
-          <div className="divide-y divide-white/[0.145]">
+          <div className="divide-y divide-line">
             {attributes.map((a, i) => (
               <motion.div
                 key={a.label}
@@ -282,12 +282,12 @@ function Inner() {
                 <span
                   className={`font-mono text-xs ${
                     a.tone === "success"
-                      ? "text-[#62c073]"
+                      ? "text-success"
                       : a.tone === "danger"
-                      ? "text-[#f43f5e]"
+                      ? "text-danger"
                       : a.tone === "accent"
-                      ? "text-[#52a8ff]"
-                      : "text-[#999999]"
+                      ? "text-accent"
+                      : "text-ink-secondary"
                   }`}
                 >
                   {a.value}
@@ -298,10 +298,11 @@ function Inner() {
         </SectionCard>
 
         <p className="metric mt-4 flex items-center gap-2 text-[11px]">
-          <CalendarClock className="h-3.5 w-3.5 text-[#666666]" />
+          <CalendarClock className="h-3.5 w-3.5 text-ink-tertiary" />
           Password changes are handled from the reset-password flow.
         </p>
       </div>
     </AppShell>
   );
 }
+

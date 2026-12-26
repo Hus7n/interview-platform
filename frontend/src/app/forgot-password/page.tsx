@@ -43,7 +43,7 @@ export default function Forgot() {
             Registered email
           </label>
           <div className="relative">
-            <Mail className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#666666]" />
+            <Mail className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-tertiary" />
             <input
               id="email"
               name="email"
@@ -66,8 +66,8 @@ export default function Forgot() {
           {loading ? "Sending request..." : "Send reset link"}
         </button>
 
-        <p className="pt-1 text-center font-mono text-xs text-[#666666]">
-          <Link href="/login" className="transition-colors hover:text-white">
+        <p className="pt-1 text-center font-mono text-xs text-ink-tertiary">
+          <Link href="/login" className="transition-colors hover:text-ink">
             &larr; Back to sign in
           </Link>
         </p>

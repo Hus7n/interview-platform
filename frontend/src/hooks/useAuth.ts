@@ -122,11 +122,18 @@ export function useAuth(required = false, allowed?: Role[]) {
     displayName: string;
     role?: Role;
   }) => {
-    const r = await api<{ data: { user: User } }>("/api/auth/register", {
+    const r = await api<{
+      data: { user: User; accessToken?: string; refreshToken?: string };
+    }>("/api/auth/register", {
       method: "POST",
       body: JSON.stringify(data),
     });
 
+    // Dev registrations come back with a session so they can go straight in.
+    // Production registrations only return the user and still need email verification.
+    if (r.data.accessToken && r.data.refreshToken) {
+      setSession(r.data.accessToken, r.data.refreshToken, r.data.user);
+    }
     cachedUser = r.data.user;
     emit();
     return r.data.user;

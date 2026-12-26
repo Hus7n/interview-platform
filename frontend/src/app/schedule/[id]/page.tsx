@@ -276,18 +276,18 @@ function Inner() {
           <div className="flex flex-wrap items-start justify-between gap-5">
             <div className="min-w-0">
               <p className="metric flex items-center gap-1.5 text-[11px] uppercase tracking-[0.12em]">
-                <CalendarClock className="h-3.5 w-3.5 text-[#52a8ff]" />
+                <CalendarClock className="h-3.5 w-3.5 text-accent" />
                 {interview.status === "scheduled"
                   ? "Starts in"
                   : "Scheduled for"}
               </p>
-              <p className="mt-2 font-display text-2xl font-medium tracking-[-1px] text-white">
+              <p className="mt-2 font-display text-2xl font-medium tracking-[-1px] text-ink">
                 {formatDateTime(interview.scheduledAt)}
               </p>
               <p className="metric mt-1.5 font-mono text-xs">
                 {interview.status === "scheduled" ? (
                   isPast ? (
-                    <span className="text-[#f5b544]">
+                    <span className="text-warn">
                       start time reached — ready when you are
                     </span>
                   ) : (
@@ -336,7 +336,7 @@ function Inner() {
           </div>
 
           {interview.status === "scheduled" && !isPast && (
-            <p className="metric mt-5 border-t border-white/[0.145] pt-4 text-[11px]">
+            <p className="metric mt-5 border-t border-line pt-4 text-[11px]">
               The session is scheduled, not live. Nothing is recorded and no one can
               connect until you press Start — it is currently{" "}
               {formatCountdown(interview.scheduledAt, now)} away.
@@ -355,9 +355,9 @@ function Inner() {
             onSaved={() => router.push(`/schedule/${id}`)}
           />
 
-          <div className="mt-6 flex flex-wrap gap-3 border-t border-white/[0.145] pt-5">
+          <div className="mt-6 flex flex-wrap gap-3 border-t border-line pt-5">
             <button
-              className="btn-secondary gap-2 text-[#f5b544]"
+              className="btn-secondary gap-2 text-warn"
               onClick={async () => {
                 if (!confirm("Cancel this interview? All participants are notified."))
                   return;
@@ -435,7 +435,7 @@ function Inner() {
 
             <div className="mt-6">
               <p className="label">Current participants</p>
-              <div className="mt-2 divide-y divide-white/[0.145] border border-white/[0.145]">
+              <div className="mt-2 divide-y divide-line border border-line">
                 {participants.map((p) => (
                   <div
                     key={p.user_id}
@@ -448,7 +448,7 @@ function Inner() {
                         size="sm"
                       />
                       <div className="min-w-0">
-                        <p className="truncate font-display text-sm font-medium text-white">
+                        <p className="truncate font-display text-sm font-medium text-ink">
                           {p.display_name || p.email || p.user_id}
                         </p>
                         <p className="metric truncate font-mono text-[11px]">
@@ -458,7 +458,7 @@ function Inner() {
                     </div>
                     <button
                       onClick={() => remove(p)}
-                      className="btn-icon h-8 w-8 text-[#f43f5e]"
+                      className="btn-icon h-8 w-8 text-danger"
                       title="Remove participant"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
@@ -478,9 +478,9 @@ function Inner() {
               </p>
             )}
 
-            <div className="mt-6 flex flex-wrap items-center gap-2 border-t border-white/[0.145] pt-5">
+            <div className="mt-6 flex flex-wrap items-center gap-2 border-t border-line pt-5">
               <span className="metric text-[11px]">Room link</span>
-              <code className="min-w-0 flex-1 truncate border border-white/[0.145] bg-black px-2.5 py-1.5 font-mono text-[11px] text-[#52a8ff]">
+              <code className="min-w-0 flex-1 truncate border border-line bg-canvas px-2.5 py-1.5 font-mono text-[11px] text-accent">
                 {roomLink || `…/interview/${interview.id}`}
               </code>
               <button

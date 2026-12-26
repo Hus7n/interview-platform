@@ -58,7 +58,7 @@ function Inner() {
             >
               <IconTile icon={x.icon} tone="muted" size="sm" />
               <div>
-                <p className="font-display text-sm font-medium tracking-[-0.5px] text-white">
+                <p className="font-display text-sm font-medium tracking-[-0.5px] text-ink">
                   {x.label}
                 </p>
                 <p className="metric mt-0.5 text-[11px]">{x.hint}</p>
@@ -68,7 +68,7 @@ function Inner() {
         </div>
 
         <p className="metric mt-6 flex items-center gap-2 text-[11px]">
-          <CalendarPlus className="h-3.5 w-3.5 text-[#666666]" />
+          <CalendarPlus className="h-3.5 w-3.5 text-ink-tertiary" />
           Creating a session does not start it. You land on the setup page to invite
           participants, then press Start when the time comes.
         </p>
@@ -76,3 +76,4 @@ function Inner() {
     </AppShell>
   );
 }
+

@@ -147,7 +147,7 @@ function Inner() {
             transition={{ duration: 0.3 }}
             className="card p-6"
           >
-            <div className="flex items-center justify-between border-b border-white/[0.145] pb-4">
+            <div className="flex items-center justify-between border-b border-line pb-4">
               <h2 className="section-title flex items-center gap-2">
                 <IconTile icon={Award} tone="accent" size="sm" /> Evaluation
               </h2>
@@ -173,8 +173,8 @@ function Inner() {
                           }
                           className={`grid h-9 w-9 place-items-center border transition-colors ${
                             active
-                              ? "border-[#52a8ff]/50 bg-[#52a8ff]/10 text-[#52a8ff]"
-                              : "border-white/[0.145] bg-black text-[#666666] hover:border-white/25 hover:text-white"
+                              ? "border-[#0a84ff]/50 bg-accent-soft text-accent"
+                              : "border-line bg-canvas text-ink-tertiary hover:border-line-strong hover:text-ink"
                           }`}
                         >
                           <Star
@@ -205,22 +205,22 @@ function Inner() {
                     className={`flex items-start gap-3 border p-4 text-left transition-colors ${
                       recommendation === value
                         ? value === "hire"
-                          ? "border-[#62c073]/50 bg-[#62c073]/10"
-                          : "border-[#f43f5e]/50 bg-[#f43f5e]/10"
-                        : "border-white/[0.145] bg-[#0a0a0a] hover:border-white/25"
+                          ? "border-[#30d158]/50 bg-success-soft"
+                          : "border-[#ff453a]/50 bg-danger-soft"
+                        : "border-line bg-surface hover:border-line-strong"
                     }`}
                   >
                     <Icon
                       className={`h-4 w-4 shrink-0 ${
                         recommendation === value
                           ? value === "hire"
-                            ? "text-[#62c073]"
-                            : "text-[#f43f5e]"
-                          : "text-[#666666]"
+                            ? "text-success"
+                            : "text-danger"
+                          : "text-ink-tertiary"
                       }`}
                     />
                     <span>
-                      <span className="block font-display text-sm font-medium tracking-[-0.5px] text-white">
+                      <span className="block font-display text-sm font-medium tracking-[-0.5px] text-ink">
                         {label}
                       </span>
                       <span className="metric mt-0.5 block text-[11px]">{hint}</span>
@@ -260,7 +260,7 @@ function Inner() {
             icon={MessageSquare}
             title={`Submitted (${items.length})`}
             description="Visible to interviewers and admins only."
-            bodyClassName="divide-y divide-white/[0.145]"
+            bodyClassName="divide-y divide-line"
           >
             {loading ? (
               <SkeletonRows rows={3} />
@@ -287,7 +287,7 @@ function Inner() {
                     <p className="metric mt-2 font-mono text-[10px]">
                       {f.reviewer_name || f.reviewer_email || "reviewer"}
                     </p>
-                    <p className="mt-2 text-xs leading-relaxed text-[#999999]">
+                    <p className="mt-2 text-xs leading-relaxed text-ink-secondary">
                       {f.written_feedback ??
                         f.writtenFeedback ??
                         "No written feedback."}

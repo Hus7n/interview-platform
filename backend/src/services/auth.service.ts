@@ -77,16 +77,21 @@ export const authService = {
         await mailService.sendVerificationEmail(normalizedEmail, displayName, verificationToken).catch(() => {});
 
         /**
-         * Without an SMTP transport the verification mail is silently dropped,
-         * which would lock the account out of its own login. Outside production
-         * that means verify immediately instead of stranding the user.
+         * Local/dev environments usually cannot deliver the verification mail
+         * (SMTP may even be configured but unusable), which would lock a new
+         * account out of its own login. Verify immediately and start a session
+         * there; production still requires the emailed verification link.
          */
-        if(!env.smtp.host && env.nodeEnv !== "production"){
+        if(env.nodeEnv !== "production"){
             await authRepository.verifyEmailByTokenHash(hashToken(verificationToken));
             const verifiedUser = (await authRepository.findById(user.id) as UserRecord | null) ?? user;
-            return{
-                user:sanitizeUser(verifiedUser),
-            };
+            const refreshToken = generateRefreshToken({
+                userId : verifiedUser.id,
+                role : verifiedUser.role,
+            });
+            await authRepository.createSession(verifiedUser.id , hashToken(refreshToken) , expiresInDays(7));
+            await authRepository.updateLastLogin(verifiedUser.id);
+            return createAuthResponse(verifiedUser , refreshToken);
         }
 
         return{
@@ -110,7 +115,14 @@ export const authService = {
         } 
 
         if(user.email_verified === false){
-            throw emailNotVerified();
+            // Accounts created before dev auto-verification was enabled can
+            // still be unverified; don't strand them behind an undeliverable mail.
+            if(env.nodeEnv !== "production"){
+                await authRepository.verifyEmailById(user.id);
+                user.email_verified = true;
+            }else{
+                throw emailNotVerified();
+            }
         }
 
         const refreshToken = generateRefreshToken({

@@ -171,20 +171,20 @@ function Inner() {
         title={`User Directory (${shown.length})`}
         description="Change a role or toggle account access."
         className="mt-6"
-        bodyClassName="divide-y divide-white/[0.145]"
+        bodyClassName="divide-y divide-line"
       >
-        <div className="flex flex-col gap-3 border-b border-white/[0.145] p-4 sm:flex-row">
+        <div className="flex flex-col gap-3 border-b border-line p-4 sm:flex-row">
           <div className="relative flex-1">
-            <Search className="absolute left-3.5 top-3 h-4 w-4 text-[#666666]" />
+            <Search className="absolute left-3.5 top-3 h-4 w-4 text-ink-tertiary" />
             <input
               className="input pl-10 font-mono"
-              placeholder="Filter users by name or email…"
+              placeholder="Filter users by name or emailâ€¦"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
             />
           </div>
           <div className="relative sm:w-52">
-            <Filter className="absolute left-3.5 top-3 h-4 w-4 text-[#666666]" />
+            <Filter className="absolute left-3.5 top-3 h-4 w-4 text-ink-tertiary" />
             <select
               className="select pl-10 font-mono"
               value={role}
@@ -217,7 +217,7 @@ function Inner() {
                     {(name || "U").slice(0, 1).toUpperCase()}
                   </span>
                   <div className="min-w-0">
-                    <p className="truncate font-display text-sm font-medium tracking-[-0.5px] text-white">
+                    <p className="truncate font-display text-sm font-medium tracking-[-0.5px] text-ink">
                       {name || "Unnamed User"}
                     </p>
                     <p className="metric truncate text-xs">{u.email}</p>
@@ -237,7 +237,7 @@ function Inner() {
                 <button
                   className={`btn-secondary justify-self-start px-3 py-2 font-mono text-[11px] ${
                     isActive === false
-                      ? "border-[#62c073]/40 text-[#62c073]"
+                      ? "border-success/30 text-success"
                       : ""
                   }`}
                   onClick={() => update(u.id, { is_active: isActive === false })}
@@ -246,7 +246,7 @@ function Inner() {
                 </button>
 
                 <button
-                  className="btn-icon text-[#f43f5e]"
+                  className="btn-icon text-danger"
                   title={`Delete ${u.email}`}
                   onClick={() => remove(u)}
                 >
@@ -272,12 +272,12 @@ function Inner() {
         action={
           <Link
             href="/interviews"
-            className="flex items-center gap-1 font-mono text-xs text-[#52a8ff] hover:underline"
+            className="flex items-center gap-1 font-mono text-xs text-accent hover:underline"
           >
             All interviews <ArrowUpRight className="h-3.5 w-3.5" />
           </Link>
         }
-        bodyClassName="divide-y divide-white/[0.145]"
+        bodyClassName="divide-y divide-line"
       >
         {loading ? (
           <SkeletonRows rows={3} />
@@ -289,18 +289,18 @@ function Inner() {
               className="row-hover flex flex-col justify-between gap-2 p-4 sm:flex-row sm:items-center"
             >
               <div className="min-w-0">
-                <p className="truncate font-display text-sm font-medium tracking-[-0.5px] text-white">
+                <p className="truncate font-display text-sm font-medium tracking-[-0.5px] text-ink">
                   {i.title}
                 </p>
                 <p className="metric mt-1 text-xs">
-                  {i.language} ·{" "}
+                  {i.language} Â·{" "}
                   {i.scheduledAt
                     ? new Date(i.scheduledAt).toLocaleString(undefined, {
                         dateStyle: "medium",
                         timeStyle: "short",
                       })
                     : "unscheduled"}{" "}
-                  · {i.participantCount ?? 0} participants
+                  Â· {i.participantCount ?? 0} participants
                 </p>
               </div>
               <div className="flex items-center gap-2">
@@ -320,3 +320,4 @@ function Inner() {
     </AppShell>
   );
 }
+

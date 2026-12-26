@@ -68,7 +68,7 @@ function Inner() {
       <div className="card mt-7 p-4">
         <div className="flex flex-col gap-3 md:flex-row">
           <div className="relative flex-1">
-            <Search className="absolute left-3.5 top-3 h-4 w-4 text-[#666666]" />
+            <Search className="absolute left-3.5 top-3 h-4 w-4 text-ink-tertiary" />
             <input
               className="input pl-10 font-mono"
               placeholder="Search by title, interviewer, or language..."
@@ -79,9 +79,9 @@ function Inner() {
           </div>
 
           <div className="relative md:w-56">
-            <Filter className="absolute left-3.5 top-3 h-4 w-4 text-[#666666]" />
+            <Filter className="absolute left-3.5 top-3 h-4 w-4 text-ink-tertiary" />
             <select
-              className="input pl-10 appearance-none bg-[#0a0a0a] cursor-pointer font-mono"
+              className="input pl-10 appearance-none bg-surface cursor-pointer font-mono"
               value={status}
               onChange={(e) => setStatus(e.target.value)}
             >
@@ -109,16 +109,16 @@ function Inner() {
 
       {/* List Feed */}
       <div className="card mt-6 overflow-hidden">
-        <div className="hidden grid-cols-[1fr_180px_130px_160px] gap-4 border-b border-white/[0.145] bg-black px-6 py-3.5 font-mono text-xs uppercase tracking-wider text-[#999999] md:grid">
+        <div className="hidden grid-cols-[1fr_180px_130px_160px] gap-4 border-b border-line bg-canvas px-6 py-3.5 font-mono text-xs uppercase tracking-wider text-ink-secondary md:grid">
           <span>Interview Session</span>
           <span>Scheduled Time</span>
           <span>Status</span>
           <span className="text-right">Actions</span>
         </div>
 
-        <div className="divide-y divide-white/[0.145]">
+        <div className="divide-y divide-line">
           {loading ? (
-            <div className="p-12 text-center font-mono text-xs text-[#999999]">
+            <div className="p-12 text-center font-mono text-xs text-ink-secondary">
               Loading interviews...
             </div>
           ) : items.length ? (
@@ -128,25 +128,25 @@ function Inner() {
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: idx * 0.03 }}
-                className="grid gap-4 px-6 py-4 transition-colors hover:bg-white/[0.02] md:grid-cols-[1fr_180px_130px_160px] md:items-center"
+                className="grid gap-4 px-6 py-4 transition-colors hover:bg-surface-muted md:grid-cols-[1fr_180px_130px_160px] md:items-center"
               >
                 <div>
-                  <h3 className="font-display text-base font-medium text-white">
+                  <h3 className="font-display text-base font-medium text-ink">
                     {i.title}
                   </h3>
-                  <div className="mt-1 flex flex-wrap items-center gap-2 font-mono text-xs text-[#999999]">
+                  <div className="mt-1 flex flex-wrap items-center gap-2 font-mono text-xs text-ink-secondary">
                     <span className="chip chip-active text-[10px]">
                       {i.language}
                     </span>
-                    <span>•</span>
+                    <span>â€¢</span>
                     <span>{i.durationMinutes} mins</span>
-                    <span>•</span>
+                    <span>â€¢</span>
                     <span>{i.participantCount} participants</span>
                   </div>
                 </div>
 
-                <div className="font-mono text-xs text-[#999999] flex items-center gap-1.5">
-                  <Calendar className="h-3.5 w-3.5 text-[#666666]" />
+                <div className="font-mono text-xs text-ink-secondary flex items-center gap-1.5">
+                  <Calendar className="h-3.5 w-3.5 text-ink-tertiary" />
                   {new Date(i.scheduledAt).toLocaleString(undefined, {
                     dateStyle: "short",
                     timeStyle: "short",
@@ -170,14 +170,14 @@ function Inner() {
                     i.status !== "cancelled" && (
                       <div className="flex items-center gap-1">
                         <Link
-                          className="p-1.5 text-[#999999] hover:text-white transition-colors border border-transparent hover:border-white/[0.145]"
+                          className="p-1.5 text-ink-secondary hover:text-ink transition-colors border border-transparent hover:border-line"
                           href={`/schedule/${i.id}`}
                           title="Edit Interview"
                         >
                           <Edit className="h-4 w-4" />
                         </Link>
                         <button
-                          className="p-1.5 text-[#999999] hover:text-[#52a8ff] transition-colors border border-transparent hover:border-white/[0.145]"
+                          className="p-1.5 text-ink-secondary hover:text-accent transition-colors border border-transparent hover:border-line"
                           title="Cancel Interview"
                           onClick={async () => {
                             if (confirm("Cancel this interview?")) {
@@ -192,7 +192,7 @@ function Inner() {
                           <XCircle className="h-4 w-4" />
                         </button>
                         <button
-                          className="p-1.5 text-[#f43f5e] hover:text-[#f43f5e]/80 transition-colors border border-transparent hover:border-white/[0.145]"
+                          className="p-1.5 text-danger hover:text-danger/80 transition-colors border border-transparent hover:border-line"
                           title="Delete Interview"
                           onClick={async () => {
                             if (
@@ -216,8 +216,8 @@ function Inner() {
             ))
           ) : (
             <div className="p-12 text-center">
-              <Video className="mx-auto h-8 w-8 text-[#666666]" />
-              <p className="mt-2 font-mono text-xs text-[#999999]">
+              <Video className="mx-auto h-8 w-8 text-ink-tertiary" />
+              <p className="mt-2 font-mono text-xs text-ink-secondary">
                 No interviews match your filters.
               </p>
             </div>
@@ -227,3 +227,4 @@ function Inner() {
     </AppShell>
   );
 }
+

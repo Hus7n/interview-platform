@@ -15,7 +15,7 @@ export default function UserSearch({
   onSelect,
   addedIds = [],
   disabled = false,
-  placeholder = "Search by name or email…",
+  placeholder = "Search by name or emailâ€¦",
   autoFocus = false,
   label = "Find someone to invite",
 }: {
@@ -77,7 +77,7 @@ export default function UserSearch({
       <label className="label">{label}</label>
       <div className="flex flex-col gap-3 sm:flex-row">
         <div className="relative flex-1">
-          <Search className="pointer-events-none absolute left-3.5 top-3 h-4 w-4 text-[#666666]" />
+          <Search className="pointer-events-none absolute left-3.5 top-3 h-4 w-4 text-ink-tertiary" />
           <input
             className="input pl-10 font-mono"
             value={query}
@@ -113,10 +113,10 @@ export default function UserSearch({
         Only people with an existing account can be invited. Minimum 2 characters.
       </p>
 
-      {error && <p className="mt-2 font-mono text-xs text-[#f43f5e]">{error}</p>}
+      {error && <p className="mt-2 font-mono text-xs text-danger">{error}</p>}
 
       {results.length > 0 && (
-        <div className="mt-4 divide-y divide-white/[0.145] border border-white/[0.145]">
+        <div className="mt-4 divide-y divide-line border border-line">
           {results.map((u, i) => {
             const added = addedIds.includes(u.id);
             return (
@@ -132,11 +132,11 @@ export default function UserSearch({
                     {userName(u).slice(0, 1).toUpperCase()}
                   </span>
                   <div className="min-w-0">
-                    <p className="truncate font-display text-sm font-medium text-white">
+                    <p className="truncate font-display text-sm font-medium text-ink">
                       {userName(u)}
                     </p>
                     <p className="metric truncate text-xs">
-                      {u.email} · {u.role}
+                      {u.email} Â· {u.role}
                     </p>
                   </div>
                 </div>
@@ -146,7 +146,7 @@ export default function UserSearch({
                   onClick={() => void pick(u)}
                   className={
                     added
-                      ? "btn-secondary gap-1.5 px-3 py-2 text-xs text-[#62c073]"
+                      ? "btn-secondary gap-1.5 px-3 py-2 text-xs text-success"
                       : "btn-square gap-1.5 px-3 py-2 text-xs"
                   }
                 >
@@ -172,3 +172,4 @@ export default function UserSearch({
     </div>
   );
 }
+

@@ -138,8 +138,8 @@ function Inner() {
                   </span>
                   {meta && <IconTile icon={meta.icon} tone={meta.tone} size="sm" />}
                 </div>
-                <p className="mt-3 font-display text-3xl font-medium leading-none tracking-[-1px] text-white">
-                  {value === null || value === undefined ? "—" : String(value)}
+                <p className="mt-3 font-display text-3xl font-medium leading-none tracking-[-1px] text-ink">
+                  {value === null || value === undefined ? "â€”" : String(value)}
                 </p>
                 <p className="metric mt-2.5 font-mono text-[10px]">{key}</p>
               </motion.div>
@@ -164,7 +164,7 @@ function Inner() {
           title="By Language"
           loading={loading}
           rows={languages}
-          primary={(r) => String(r.language ?? "—")}
+          primary={(r) => String(r.language ?? "â€”")}
           value={(r) => Number(r.count ?? 0)}
           valueLabel={(r) => `${r.count ?? 0} rooms`}
           empty="No interviews recorded."
@@ -174,9 +174,9 @@ function Inner() {
           title="By Month"
           loading={loading}
           rows={months}
-          primary={(r) => String(r.month ?? "—")}
+          primary={(r) => String(r.month ?? "â€”")}
           value={(r) => Number(r.total ?? 0)}
-          valueLabel={(r) => `${r.total ?? 0} total · ${r.completed ?? 0} done`}
+          valueLabel={(r) => `${r.total ?? 0} total Â· ${r.completed ?? 0} done`}
           empty="No interviews in the last 6 months."
         />
         <BarList
@@ -184,9 +184,9 @@ function Inner() {
           title="Top Interviewers"
           loading={loading}
           rows={interviewers}
-          primary={(r) => String(r.display_name ?? r.id ?? "—")}
+          primary={(r) => String(r.display_name ?? r.id ?? "â€”")}
           value={(r) => Number(r.interviews_conducted ?? 0)}
-          valueLabel={(r) => `${r.interviews_conducted ?? 0} conducted · avg ${r.avg_rating ?? "—"}`}
+          valueLabel={(r) => `${r.interviews_conducted ?? 0} conducted Â· avg ${r.avg_rating ?? "â€”"}`}
           empty="No completed interviews yet."
         />
       </div>
@@ -216,7 +216,7 @@ function BarList({
   const max = Math.max(1, ...rows.map(value));
 
   return (
-    <SectionCard icon={icon} title={title} bodyClassName="divide-y divide-white/[0.145]">
+    <SectionCard icon={icon} title={title} bodyClassName="divide-y divide-line">
       {loading ? (
         <SkeletonRows rows={3} />
       ) : rows.length ? (
@@ -225,19 +225,19 @@ function BarList({
           return (
             <div key={`${primary(r)}-${i}`} className="p-4">
               <div className="flex items-center justify-between gap-3">
-                <span className="truncate font-display text-sm font-medium tracking-[-0.5px] text-white">
+                <span className="truncate font-display text-sm font-medium tracking-[-0.5px] text-ink">
                   {primary(r)}
                 </span>
                 <span className="metric shrink-0 font-mono text-xs">
                   {valueLabel(r)}
                 </span>
               </div>
-              <div className="mt-2.5 h-1 w-full bg-white/[0.06]">
+              <div className="mt-2.5 h-1 w-full bg-surface-muted">
                 <motion.div
                   initial={{ width: 0 }}
                   animate={{ width: `${pct}%` }}
                   transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-                  className="h-full bg-[#52a8ff]"
+                  className="h-full bg-accent"
                 />
               </div>
             </div>
@@ -251,3 +251,4 @@ function BarList({
     </SectionCard>
   );
 }
+

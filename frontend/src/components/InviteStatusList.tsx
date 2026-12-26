@@ -15,7 +15,7 @@ export default function InviteStatusList({
   className = "",
 }: {
   invites: InviteResult[];
-  /** Room link to copy — the invitation email points here too. */
+  /** Room link to copy â€” the invitation email points here too. */
   joinUrl?: string;
   className?: string;
 }) {
@@ -26,8 +26,8 @@ export default function InviteStatusList({
 
   return (
     <div className={className}>
-      <div className="flex flex-wrap items-center gap-2 border-b border-white/[0.145] pb-3">
-        <h4 className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#999999]">
+      <div className="flex flex-wrap items-center gap-2 border-b border-line pb-3">
+        <h4 className="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-secondary">
           Invitations ({invites.length})
         </h4>
         <span className="chip chip-active font-mono">
@@ -42,15 +42,15 @@ export default function InviteStatusList({
         </span>
       </div>
 
-      <div className="mt-3 divide-y divide-white/[0.145] border border-white/[0.145]">
+      <div className="mt-3 divide-y divide-line border border-line">
         {invites.map((inv) => (
           <div key={inv.userId} className="flex flex-col gap-2 p-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="min-w-0">
-              <p className="truncate font-display text-sm font-medium text-white">
+              <p className="truncate font-display text-sm font-medium text-ink">
                 {inv.displayName}
               </p>
               <p className="metric truncate font-mono text-[11px]">
-                {inv.email} · {inv.role}
+                {inv.email} Â· {inv.role}
               </p>
               <div className="mt-1.5 flex flex-wrap items-center gap-2">
                 {inv.notifiedInApp ? (
@@ -68,8 +68,8 @@ export default function InviteStatusList({
                   <span className="chip chip-warn font-mono" title={inv.emailReason}>
                     <MailWarning className="h-3 w-3" />
                     {inv.emailReason === "smtp_not_configured"
-                      ? "email not sent — SMTP not configured"
-                      : `email not sent — ${inv.emailReason ?? "unknown error"}`}
+                      ? "email not sent â€” SMTP not configured"
+                      : `email not sent â€” ${inv.emailReason ?? "unknown error"}`}
                   </span>
                 )}
               </div>
@@ -90,7 +90,7 @@ export default function InviteStatusList({
 
       {anyMailMissed && (
         <p className="metric mt-3 flex items-start gap-2 text-[11px]">
-          <AlertTriangle className="mt-px h-3.5 w-3.5 shrink-0 text-[#f5b544]" />
+          <AlertTriangle className="mt-px h-3.5 w-3.5 shrink-0 text-warn" />
           The candidate can still see the invitation in their in-app notifications,
           but no email left the server. Set SMTP_HOST / SMTP_USER / SMTP_PASS in
           backend/.env to enable email delivery.
@@ -100,7 +100,7 @@ export default function InviteStatusList({
       {joinUrl && (
         <div className="mt-3 flex flex-wrap items-center gap-2">
           <span className="metric text-[11px]">Shareable room link</span>
-          <code className="min-w-0 flex-1 truncate border border-white/[0.145] bg-black px-2.5 py-1.5 font-mono text-[11px] text-[#52a8ff]">
+          <code className="min-w-0 flex-1 truncate border border-line bg-canvas px-2.5 py-1.5 font-mono text-[11px] text-accent">
             {joinUrl}
           </code>
           <button
@@ -115,3 +115,4 @@ export default function InviteStatusList({
     </div>
   );
 }
+

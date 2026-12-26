@@ -58,7 +58,7 @@ function Inner() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  /* ── Invite flow ── */
+  /* â”€â”€ Invite flow â”€â”€ */
   const [target, setTarget] = useState<User | null>(null);
   const [scheduled, setScheduled] = useState<Interview[]>([]);
   const [loadingRooms, setLoadingRooms] = useState(false);
@@ -157,12 +157,12 @@ function Inner() {
       <form onSubmit={submit} className="card mt-7 p-4">
         <div className="flex flex-col gap-3 sm:flex-row">
           <div className="relative flex-1">
-            <SearchIcon className="absolute left-3.5 top-3 h-4 w-4 text-[#666666]" />
+            <SearchIcon className="absolute left-3.5 top-3 h-4 w-4 text-ink-tertiary" />
             <input
               className="input pl-10 font-mono"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search by candidate name, email or interview title…"
+              placeholder="Search by candidate name, email or interview titleâ€¦"
               aria-label="Search workspace"
               autoFocus
             />
@@ -173,7 +173,7 @@ function Inner() {
         </div>
         <p className="metric mt-3 flex flex-wrap items-center gap-3 text-[11px]">
           <span>min 2 characters</span>
-          <span className="h-3 w-px bg-white/[0.145]" />
+          <span className="h-3 w-px bg-white/[0.08]" />
           <span>{total} result{total === 1 ? "" : "s"}</span>
         </p>
       </form>
@@ -184,12 +184,12 @@ function Inner() {
         </div>
       )}
 
-      {/* ── Interview picker ── */}
+      {/* â”€â”€ Interview picker â”€â”€ */}
       {target && (
         <motion.div
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          className="card mt-6 border-[#52a8ff]/40 p-5"
+          className="card mt-6 border-accent/30 p-5"
         >
           <div className="flex items-start justify-between gap-4">
             <div className="flex min-w-0 items-center gap-3">
@@ -199,7 +199,7 @@ function Inner() {
                   Invite {userName(target)} to a session
                 </h3>
                 <p className="metric mt-0.5 truncate font-mono text-[11px]">
-                  {target.email} · will be added as a candidate
+                  {target.email} Â· will be added as a candidate
                 </p>
               </div>
             </div>
@@ -223,7 +223,7 @@ function Inner() {
               <SkeletonRows rows={2} />
             </div>
           ) : scheduled.length ? (
-            <div className="mt-4 divide-y divide-white/[0.145] border border-white/[0.145]">
+            <div className="mt-4 divide-y divide-line border border-line">
               {scheduled.map((room) => {
                 const done = sent[room.id];
                 return (
@@ -232,11 +232,11 @@ function Inner() {
                     className="flex flex-wrap items-center justify-between gap-3 p-3"
                   >
                     <div className="min-w-0">
-                      <p className="truncate font-display text-sm font-medium text-white">
+                      <p className="truncate font-display text-sm font-medium text-ink">
                         {room.title}
                       </p>
                       <p className="metric mt-0.5 flex flex-wrap items-center gap-2 font-mono text-[11px]">
-                        <Clock className="h-3 w-3 text-[#666666]" />
+                        <Clock className="h-3 w-3 text-ink-tertiary" />
                         {formatDateTime(room.scheduledAt)}
                         <StatusBadge status={room.status} />
                       </p>
@@ -258,7 +258,7 @@ function Inner() {
                             >
                               <MailWarning className="h-3 w-3" />
                               {done.emailReason === "smtp_not_configured"
-                                ? "email not sent — SMTP not configured"
+                                ? "email not sent â€” SMTP not configured"
                                 : "email not sent"}
                             </span>
                           )}
@@ -297,7 +297,7 @@ function Inner() {
           ) : (
             <p className="metric mt-4 text-xs">
               You have no scheduled sessions to invite them to yet. Create one from{" "}
-              <Link href="/schedule" className="text-[#52a8ff] hover:underline">
+              <Link href="/schedule" className="text-accent hover:underline">
                 the scheduler
               </Link>
               .
@@ -312,10 +312,10 @@ function Inner() {
           title={`Users & Candidates (${result.users.length})`}
           description={
             canInvite
-              ? "Select Invite to add someone to a scheduled session — they are notified in-app and emailed."
+              ? "Select Invite to add someone to a scheduled session â€” they are notified in-app and emailed."
               : "Accounts that match your query."
           }
-          bodyClassName="divide-y divide-white/[0.145]"
+          bodyClassName="divide-y divide-line"
         >
           {loading ? (
             <SkeletonRows rows={3} />
@@ -332,7 +332,7 @@ function Inner() {
                   {userName(u).slice(0, 1).toUpperCase()}
                 </span>
                 <div className="min-w-0 flex-1">
-                  <p className="truncate font-display text-sm font-medium tracking-[-0.5px] text-white">
+                  <p className="truncate font-display text-sm font-medium tracking-[-0.5px] text-ink">
                     {userName(u)}
                   </p>
                   <p className="metric truncate text-xs">{u.email}</p>
@@ -361,7 +361,7 @@ function Inner() {
           icon={Video}
           title={`Interviews (${result.interviews.length})`}
           description="Rooms you have access to."
-          bodyClassName="divide-y divide-white/[0.145]"
+          bodyClassName="divide-y divide-line"
         >
           {loading ? (
             <SkeletonRows rows={3} />
@@ -378,17 +378,17 @@ function Inner() {
                   className="row-hover flex items-center justify-between gap-4 p-4"
                 >
                   <div className="min-w-0">
-                    <p className="truncate font-display text-sm font-medium tracking-[-0.5px] text-white">
+                    <p className="truncate font-display text-sm font-medium tracking-[-0.5px] text-ink">
                       {i.title}
                     </p>
                     <p className="metric mt-1 flex items-center gap-1.5 text-xs">
-                      <Clock className="h-3 w-3 text-[#666666]" />
+                      <Clock className="h-3 w-3 text-ink-tertiary" />
                       {i.scheduledAt ? formatDateTime(i.scheduledAt) : "unscheduled"}
                     </p>
                   </div>
                   <div className="flex shrink-0 items-center gap-2">
                     <StatusBadge status={i.status} />
-                    <ArrowUpRight className="h-4 w-4 text-[#666666]" />
+                    <ArrowUpRight className="h-4 w-4 text-ink-tertiary" />
                   </div>
                 </Link>
               </motion.div>
@@ -412,3 +412,4 @@ function Inner() {
     </AppShell>
   );
 }
+

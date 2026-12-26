@@ -129,7 +129,7 @@ function Inner() {
       </div>
 
       {error && (
-        <div className="mt-6 flex items-center gap-2 border border-[#f43f5e]/40 bg-[#f43f5e]/10 p-4 font-mono text-xs text-[#f43f5e]">
+        <div className="mt-6 flex items-center gap-2 border border-danger/30 bg-danger-soft p-4 font-mono text-xs text-danger">
           <AlertCircle className="h-4 w-4 shrink-0" />
           {error}
         </div>
@@ -147,8 +147,8 @@ function Inner() {
             onClick={() => setFilter(id)}
             className={`border px-3.5 py-2 font-mono text-xs transition-colors ${
               filter === id
-                ? "border-[#52a8ff]/40 bg-[#52a8ff]/10 text-[#52a8ff]"
-                : "border-white/[0.145] bg-[#0a0a0a] text-[#999999] hover:text-white"
+                ? "border-accent/30 bg-accent-soft text-accent"
+                : "border-line bg-surface text-ink-secondary hover:text-ink"
             }`}
           >
             {label}
@@ -158,7 +158,7 @@ function Inner() {
 
       <div className="card mt-4 overflow-hidden">
         {loading ? (
-          <div className="divide-y divide-white/[0.145]">
+          <div className="divide-y divide-line">
             {[0, 1, 2].map((i) => (
               <div key={i} className="flex gap-4 p-5">
                 <div className="skeleton h-9 w-9 shrink-0" />
@@ -171,7 +171,7 @@ function Inner() {
             ))}
           </div>
         ) : shown.length ? (
-          <div className="divide-y divide-white/[0.145]">
+          <div className="divide-y divide-line">
             {shown.map((n, idx) => {
               const unread = isUnread(n);
               const Icon = ICONS[n.type ?? ""] ?? Bell;
@@ -183,13 +183,13 @@ function Inner() {
                   initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.25, delay: Math.min(idx * 0.03, 0.2) }}
-                  className={`flex items-start gap-4 p-5 ${unread ? "bg-[#52a8ff]/[0.04]" : ""}`}
+                  className={`flex items-start gap-4 p-5 ${unread ? "bg-accent/[0.04]" : ""}`}
                 >
                   <span
                     className={`grid h-9 w-9 shrink-0 place-items-center border ${
                       unread
-                        ? "border-[#52a8ff]/40 bg-[#52a8ff]/10 text-[#52a8ff]"
-                        : "border-white/[0.145] bg-black text-[#666666]"
+                        ? "border-accent/30 bg-accent-soft text-accent"
+                        : "border-line bg-canvas text-ink-tertiary"
                     }`}
                   >
                     <Icon className="h-4 w-4" />
@@ -197,7 +197,7 @@ function Inner() {
 
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <p className="font-display text-sm font-medium tracking-[-0.5px] text-white">
+                      <p className="font-display text-sm font-medium tracking-[-0.5px] text-ink">
                         {n.title || n.type?.replace(/_/g, " ") || "Workspace update"}
                       </p>
                       {unread && (
@@ -206,11 +206,11 @@ function Inner() {
                         </span>
                       )}
                     </div>
-                    <p className="mt-1 text-sm leading-relaxed text-[#999999]">
+                    <p className="mt-1 text-sm leading-relaxed text-ink-secondary">
                       {n.message}
                     </p>
                     <p className="metric mt-2 flex items-center gap-1.5 text-[11px]">
-                      <Clock className="h-3 w-3 text-[#666666]" />
+                      <Clock className="h-3 w-3 text-ink-tertiary" />
                       {created
                         ? new Date(created).toLocaleString(undefined, {
                             dateStyle: "medium",
@@ -245,7 +245,7 @@ function Inner() {
                           setItems((x) => x.filter((y) => y.id !== n.id));
                         })
                       }
-                      className="btn-icon h-8 w-8 text-[#f43f5e]"
+                      className="btn-icon h-8 w-8 text-danger"
                       title="Delete notification"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
@@ -257,17 +257,17 @@ function Inner() {
           </div>
         ) : (
           <div className="p-14 text-center">
-            <span className="mx-auto grid h-12 w-12 place-items-center border border-white/[0.145] bg-black text-[#666666]">
+            <span className="mx-auto grid h-12 w-12 place-items-center border border-line bg-canvas text-ink-tertiary">
               {filter === "unread" ? (
                 <CheckCircle2 className="h-6 w-6" />
               ) : (
                 <BellOff className="h-6 w-6" />
               )}
             </span>
-            <h3 className="mt-4 font-display text-base font-medium tracking-[-1px] text-white">
+            <h3 className="mt-4 font-display text-base font-medium tracking-[-1px] text-ink">
               {filter === "unread" ? "Nothing unread" : "No notifications yet"}
             </h3>
-            <p className="mx-auto mt-1 max-w-sm text-sm text-[#999999]">
+            <p className="mx-auto mt-1 max-w-sm text-sm text-ink-secondary">
               {filter === "unread"
                 ? "You are all caught up. New room activity will appear here."
                 : "Schedule an interview or invite a candidate to start generating activity."}
@@ -277,9 +277,10 @@ function Inner() {
       </div>
 
       <p className="metric mt-4 flex items-center gap-2 text-[11px]">
-        <Video className="h-3.5 w-3.5 text-[#666666]" />
+        <Video className="h-3.5 w-3.5 text-ink-tertiary" />
         Notifications are delivered in-app and by email.
       </p>
     </AppShell>
   );
 }
+

@@ -44,10 +44,10 @@ function VerifyContent() {
   const Icon = state === "checking" ? Loader2 : state === "success" ? CheckCircle2 : XCircle;
   const tone =
     state === "checking"
-      ? "border-[#52a8ff]/40 bg-[#52a8ff]/10 text-[#52a8ff]"
+      ? "border-accent/30 bg-accent-soft text-accent"
       : state === "success"
-        ? "border-[#62c073]/40 bg-[#62c073]/10 text-[#62c073]"
-        : "border-[#f43f5e]/40 bg-[#f43f5e]/10 text-[#f43f5e]";
+        ? "border-success/30 bg-success-soft text-success"
+        : "border-danger/30 bg-danger-soft text-danger";
 
   return (
     <div className="space-y-6 text-center">
@@ -60,7 +60,7 @@ function VerifyContent() {
         <Icon className={`h-8 w-8 ${state === "checking" ? "animate-spin" : ""}`} />
       </motion.div>
 
-      <p className="text-sm leading-relaxed text-[#999999]">{msg}</p>
+      <p className="text-sm leading-relaxed text-ink-secondary">{msg}</p>
 
       {state !== "checking" && (
         <Link
@@ -79,7 +79,7 @@ export default function Verify() {
     <AuthLayout title="Email verification" subtitle="Validating workspace credentials...">
       <Suspense
         fallback={
-          <p className="text-center font-mono text-xs text-[#666666]">
+          <p className="text-center font-mono text-xs text-ink-tertiary">
             Verifying session...
           </p>
         }
