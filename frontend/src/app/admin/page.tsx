@@ -134,14 +134,12 @@ function Inner() {
 
       <div className="mt-7 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatTile
-          index={0}
           label="Total Users"
           value={users.length}
           icon={Users}
           hint="registered accounts"
         />
         <StatTile
-          index={1}
           label="Interviews"
           value={interviews.length}
           icon={Video}
@@ -149,7 +147,6 @@ function Inner() {
           hint="most recent rooms"
         />
         <StatTile
-          index={2}
           label="Active Accounts"
           value={activeCount}
           icon={UserCheck}
@@ -157,7 +154,6 @@ function Inner() {
           hint="not disabled by an admin"
         />
         <StatTile
-          index={3}
           label="Admins"
           value={users.filter((u) => u.role === "admin").length}
           icon={ShieldAlert}

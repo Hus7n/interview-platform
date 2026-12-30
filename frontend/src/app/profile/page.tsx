@@ -185,14 +185,12 @@ function Inner() {
         {/* Quick stats */}
         <div className="mt-5 grid gap-4 sm:grid-cols-3">
           <StatTile
-            index={0}
             label="Role"
             value={u?.role ?? "â€”"}
             icon={ShieldCheck}
             hint="access level granted"
           />
           <StatTile
-            index={1}
             label="Verification"
             value={verified ? "Verified" : "Pending"}
             icon={Mail}
@@ -200,7 +198,6 @@ function Inner() {
             hint="email confirmation status"
           />
           <StatTile
-            index={2}
             label="Documents"
             value="2"
             icon={FileText}
